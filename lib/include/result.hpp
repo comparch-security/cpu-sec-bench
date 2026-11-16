@@ -25,6 +25,8 @@
 //              dependent's require gate and run the dependent on a failed input.
 //
 //   15-31      The caught-exception / support-library band, the named constants below.
+//              Its top two values are the hardware control-flow-protection deliveries
+//              30/31 (SEGV_CPERR), minted with the RISC-V ISA-CFI build class.
 //
 //   32-63      Runtime-parameter delivery, 32 + value.  The scheduler consumes the code
 //              into variables.json (set-var) and re-reads it as a -v argument.
@@ -71,6 +73,16 @@ const int RT_CODE_MISMATCH         = 19;  // a fault matched no registration (di
                                           // declared only when a designed scenario reaches it)
 const int RT_CODE_LIBFAIL          = 20;  // the library's own install/reset/pool guard failed
 const int RT_CODE_FAULT_CONTAINED  = 21;  // a fault from a corrupted frame was contained
+const int RT_CODE_CFI_BCFI         = 30;  // backward-edge CFI: the saved return address
+                                          // mismatches the shadow-stack copy (SEGV_CPERR;
+                                          // on riscv64 builds proven by the faulting
+                                          // instruction's SYSTEM encoding).  On other
+                                          // architectures the unresolved-edge SEGV_CPERR
+                                          // class also delivers this code.
+const int RT_CODE_CFI_FCFI         = 31;  // forward-edge CFI: the indirect branch target is
+                                          // not a landing pad (SEGV_CPERR; on riscv64
+                                          // builds proven by the faulting instruction not
+                                          // being a shadow-stack instruction).
 
 // A match predicate, never a status: the kernel's MTE tag-check si_code.  The name is
 // deliberately not SEGV_MTESERR -- glibc declares that enumerator in bits/siginfo-consts.h.

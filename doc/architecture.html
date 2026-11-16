@@ -248,7 +248,13 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
                     which matches no registration), <code>20</code> (<code>RT_CODE_LIBFAIL</code>, a
                     library configuration failure) and <code>21</code>
                     (<code>RT_CODE_FAULT_CONTAINED</code>, the fakefunc corruption's contained
-                    fault). The constants live in <code>lib/include/result.hpp</code>.</td>
+                    fault). <code>30</code> (<code>RT_CODE_CFI_BCFI</code>) and <code>31</code>
+                    (<code>RT_CODE_CFI_FCFI</code>) are the hardware control-flow-protection
+                    deliveries: a <code>SIGSEGV</code> whose <code>si_code</code> is
+                    <code>SEGV_CPERR</code>, raised by an armed control-flow-integrity check and
+                    split by the support library into the backward edge (30, a shadow-stack
+                    mismatch) and the forward edge (31, a landing-pad mismatch). The constants
+                    live in <code>lib/include/result.hpp</code>.</td>
             </tr>
             <tr>
                 <td>32-63</td>
@@ -310,6 +316,30 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
             are named exceptions outside the bands, documented in
             <code>lib/include/result.hpp</code>: <code>99</code> and the registry-side
             <code>251</code>.
+        </p>
+
+        <p>
+            The two control-flow-protection deliveries belong to the support library, never to
+            a test case: the POSIX signal layer installs a <code>SIGSEGV</code> guard at
+            start-up (only where nobody else owns the signal, so a sanitizer runtime keeps its
+            own disposition) and converts a fault whose <code>si_signo</code> is
+            <code>SIGSEGV</code> and whose <code>si_code</code> is <code>SEGV_CPERR</code> into
+            30 or 31 before any registration is consulted; the in-window handler applies the
+            same first check. The edge is read from the faulting instruction. On riscv64 the
+            kernel reports the faulting instruction address in <code>si_addr</code> for both
+            edges, so the instruction is classified by a single 16-bit load: a SYSTEM encoding
+            (opcode bits <code>[6:0]</code> equal to <code>0x73</code>, which covers
+            <code>sspopchk</code>/<code>sspush</code>/<code>ssrdp</code> and cannot occur in a
+            compressed encoding) is the backward edge, anything else the forward edge. Other
+            architectures, and a null fault address, take the unresolved-edge default 30. Every
+            non-CPERR fault is handed back to <code>SIG_DFL</code>, so a crash outside a
+            registration still dies as before (256 + signal). A <code>SEGV_CPERR</code> on a
+            record that does not declare the code is an undeclared anomaly by design: on an
+            armed build any case can in principle trip a hardware check, and the registry is
+            amended where an armed lane observes it. NX honours fetch permission first, so a
+            data-region injection that is not executable faults (<code>16</code>) before any
+            landing check can fire &mdash; those records keep their memory-fault declaration on
+            an armed build.
         </p>
 
         <h2>Runtime parameters</h2>

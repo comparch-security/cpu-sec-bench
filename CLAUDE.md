@@ -22,7 +22,8 @@ several instruction sets and operating systems on top of a shared per-platform s
   scheduler agree on. Amending it is a deliberate act: the ranges and the named exceptions
   change only together with both published tables (the 2026-10-23 revision — the
   caught-exception band's lower bound moved to 15, and 19/20/21 and the exceptions 99/251 were
-  minted — is the precedent). `1025` is scheduler-owned — *not run*: skipped for this platform,
+  minted — and the 2026-11-16 revision, which minted the CFI deliveries 30 (`BCFI`, backward
+  edge) and 31 (`FCFI`, forward edge) for `SIGSEGV`/`SEGV_CPERR`, are the precedents). `1025` is scheduler-owned — *not run*: skipped for this platform,
   or could not be built — and must never appear in a record's `expect-results`; `255` is
   likewise never declared, being POSIX's rendering of a negative or out-of-range status rather
   than a code.

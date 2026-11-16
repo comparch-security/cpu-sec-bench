@@ -52,10 +52,15 @@ OPT_LEVEL       ?= O2
 # specific hardware secrutiy features
 
 #enable_riscv64_cheri           = yes
+#enable_riscv64_cfi             = yes
 #enable_aarch64_morello         = yes
 #enable_aarch64_mte             = yes
 #enable_aarch64_pa              = yes
 #enable_aarch64_bti             = yes
+#
+# enable_riscv64_cfi needs a RISC-V GCC with Zicfilp/Zicfiss support (verified with
+# GCC 16.1.0; -fcf-protection is unsupported on the gcc-13 cross toolchains).  As with
+# every class flag here, presence is the switch: "=no" does not disable it.
 
 # build plumbing
 
@@ -421,6 +426,25 @@ endif
 ifdef enable_aarch64_bti
   CXXFLAGS := $(CXXFLAGS) -march=armv8.5-a -mbranch-protection=bti
   OBJECT_CXXFLAGS += -march=armv8.5-a -mbranch-protection=bti
+endif
+
+# RISC-V ISA control-flow integrity (Zicfilp landing pads + Zicfiss shadow stack).
+# Opt-in like the aarch64 hardware classes; the scheduler stays uninstrumented, so the
+# flags reach only the case builds.  The ARCH is pinned to riscv64 (plain riscv64 has no
+# -march, so the full march below is a clean override), and the conflicting class flags
+# are rejected rather than silently clobbered.
+ifeq ($(enable_riscv64_cfi),yes)
+  ifeq ($(enable_riscv64_cheri),yes)
+    $(error enable_riscv64_cfi=yes conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp/Zicfiss)
+  endif
+  ifeq ($(enable_cet_shadow_stack),yes)
+    $(error enable_riscv64_cfi=yes conflicts with enable_cet_shadow_stack=yes: the CET flag has no arch gate and would override -fcf-protection=full)
+  endif
+  ifneq ($(ARCH),riscv64)
+    $(error enable_riscv64_cfi=yes requires ARCH=riscv64, not ARCH=$(ARCH))
+  endif
+  CXXFLAGS := $(CXXFLAGS) -march=rv64gc_zicfilp_zicfiss -fcf-protection=full
+  OBJECT_CXXFLAGS += -march=rv64gc_zicfilp_zicfiss -fcf-protection=full
 endif
 
 CSB_TARGET_ARCH = $(ARCH)

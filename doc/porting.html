@@ -119,9 +119,15 @@ Makefile
             <code>enable_aarch64_pa</code>, <code>-march=armv8.5-a -mbranch-protection=bti</code>
             for <code>enable_aarch64_bti</code>,
             <code>--target=aarch64-unknown-freebsd -march=morello -mabi=purecap</code> for
-            <code>enable_aarch64_morello</code>, and
+            <code>enable_aarch64_morello</code>,
             <code>--target=riscv64-unknown-freebsd -march=rv64gcxcheri -mabi=l64pc128d</code>
-            for <code>enable_riscv64_cheri</code>.
+            for <code>enable_riscv64_cheri</code>, and
+            <code>-march=rv64gc_zicfilp_zicfiss -fcf-protection=full</code> for
+            <code>enable_riscv64_cfi</code> (RISC-V ISA control-flow integrity: landing pads
+            plus shadow stack). The riscv64 CFI switch is value-tested and refuses to build
+            when <code>ARCH</code> is not <code>riscv64</code>, when the CET return-edge switch
+            is also on (that flag has no architecture gate and would override
+            <code>-fcf-protection=full</code>), or when the CHERI switch is on.
         </p>
 
         <p>
@@ -138,6 +144,16 @@ Makefile
             also passes <code>ARCH=cheri_riscv64</code> on the <code>make</code> line, because the
             independent-assembly object is selected from <code>ARCH</code> before the switch
             forces it.
+        </p>
+
+        <p>
+            The RISC-V CFI switch needs a RISC-V GCC with Zicfilp/Zicfiss support (verified
+            with GCC 16.1.0; the gcc-13 cross toolchains reject <code>-fcf-protection</code>),
+            and a scheduler-driven cross build must carry the class flag, the cross
+            <code>CXX</code>/<code>ASM</code>/<code>OBJDUMP</code> and <code>ARCH=riscv64</code>
+            in the environment: the scheduler spawns its child <code>make</code> runs without
+            those values on the command line, and the class's architecture guard reads
+            <code>ARCH</code>.
         </p>
 
         <h2>What a test case links against</h2>

@@ -41,6 +41,39 @@ static volatile sig_atomic_t svp = -1;
   #define RT_ADDR_TAG_MASK 0ULL
 #endif
 
+#if defined(__linux__)
+  // The kernel delivers a hardware control-flow-protection violation as
+  // SIGSEGV/SEGV_CPERR.  <csignal> does not name the code on every architecture, so
+  // the value is defined here on Linux only (asm-generic/siginfo.h).
+  #ifndef SEGV_CPERR
+    #define SEGV_CPERR 10
+  #endif
+
+  // The static-init guard owns SIGSEGV only when nobody else did (a sanitizer runtime
+  // installs its own disposition first); the flag mirrors that ownership for the
+  // pool-empty restore in end_catch_exception.
+  static volatile sig_atomic_t cperr_guard_installed = 0;
+
+  // Edge classification of a SEGV_CPERR fault: si_addr is the faulting instruction
+  // address for both edges, so the edge is read off the instruction itself.  A
+  // backward-edge fault can only fire at a shadow-stack instruction, whose SYSTEM
+  // encoding puts 0x73 in opcode bits [6:0] of the low halfword (sspopchk/sspush/
+  // ssrdp); a compressed encoding can never carry it.  Instruction addresses are
+  // 2-byte aligned, so one volatile halfword read cannot cross a page the instruction
+  // is not on, and it happens only on this Linux riscv64 path.  ssamoswap is
+  // AMO-encoded (0x2f) and would be classed forward -- no bench case uses it.  Other
+  // architectures (and a NULL fault address) get the unresolved-edge default.
+  static int cperr_edge_code(const void *pc) {
+    #if defined(__riscv)
+    if(pc != NULL) {
+      unsigned short half = *static_cast<const volatile unsigned short *>(pc);
+      return ((half & 0x7f) == 0x73) ? RT_CODE_CFI_BCFI : RT_CODE_CFI_FCFI;
+    }
+    #endif
+    return RT_CODE_CFI_BCFI;
+  }
+#endif
+
 // Delivery and diagnostics from a handler must be async-signal-safe: a corrupted stack
 // is never returned into, and no stdio lock is taken.
 static void xcpt_deliver(int code) {
@@ -60,7 +93,43 @@ static bool xcpt_addr_match(const void *registered, const void *faulted) {
   return a == b;
 }
 
+#if defined(__linux__)
+// The out-of-window guard: classify a hardware CFI fault; otherwise hand SIGSEGV back
+// to the default disposition so the process dies exactly as it does today -- a plain
+// 256+SIGSEGV death, never a swallowed signal or a spurious mismatch code.
+static void cperr_guard_handler(int signo, siginfo_t *sinfo, void *context) {
+  (void)signo;
+  (void)context;
+  if(sinfo->si_signo == SIGSEGV && sinfo->si_code == SEGV_CPERR) {
+    xcpt_deliver(cperr_edge_code(sinfo->si_addr));
+  }
+  struct sigaction act;
+  act.sa_handler = SIG_DFL;
+  sigemptyset(&act.sa_mask);
+  act.sa_flags = 0;
+  if(-1 == sigaction(SIGSEGV, &act, NULL)) {
+    xcpt_deliver(RT_CODE_LIBFAIL);
+  }
+  if(sinfo->si_code > 0) {
+    // synchronous kernel/hardware fault: the return re-executes the faulting
+    // instruction under SIG_DFL, delivering the unchanged default death
+    return;
+  }
+  // asynchronous delivery: a return would swallow the signal, so re-raise it under
+  // the default disposition
+  raise(SIGSEGV);
+}
+#endif
+
 void xcpt_handler(int signo, siginfo_t *sinfo, void *context) {
+  // A hardware control-flow-protection fault is classified before the registration
+  // walk: an armed build can trip an LP/SS check anywhere, and the edge is the verdict.
+  #if defined(__linux__)
+  if(sinfo->si_signo == SIGSEGV && sinfo->si_code == SEGV_CPERR) {
+    xcpt_deliver(cperr_edge_code(sinfo->si_addr));
+  }
+  #endif
+
   // check the exception cause
   for(int i=svp; i>=0; i--) {
     if((sigact_stack[i].si_signo == sinfo->si_signo) &&
@@ -74,13 +143,13 @@ void xcpt_handler(int signo, siginfo_t *sinfo, void *context) {
   xcpt_deliver(RT_CODE_MISMATCH);
 }
 
-// Install xcpt_handler for one signal.  If the kernel rejects SA_EXPOSE_TAGBITS with
-// EINVAL the handler is installed without it -- the tag predicate then degrades to the
-// untagged comparison -- rather than turning every caught-exception case into a
-// configuration failure.
-static void install_xcpt_handler(int signo, const char *fail_msg) {
+// Install a sa_sigaction handler for one signal.  If the kernel rejects
+// SA_EXPOSE_TAGBITS with EINVAL the handler is installed without it -- the tag
+// predicate then degrades to the untagged comparison -- rather than turning every
+// caught-exception case into a configuration failure.
+static void install_siginfo_handler(int signo, void (*handler)(int, siginfo_t *, void *), const char *fail_msg) {
   struct sigaction act;
-  act.sa_sigaction = xcpt_handler;
+  act.sa_sigaction = handler;
   sigemptyset(&act.sa_mask);
   act.sa_flags = SA_SIGINFO;
   #if defined(SA_EXPOSE_TAGBITS) && defined(__linux__)
@@ -102,6 +171,37 @@ static void install_xcpt_handler(int signo, const char *fail_msg) {
     exit(RT_CODE_LIBFAIL);
   }
 }
+
+static void install_xcpt_handler(int signo, const char *fail_msg) {
+  install_siginfo_handler(signo, xcpt_handler, fail_msg);
+}
+
+#if defined(__linux__)
+// Install the out-of-window guard at static-init time, so a CPERR fault outside every
+// registration window is classified too.  The install is check-first: whoever already
+// owns SIGSEGV -- a sanitizer runtime (ASan/HWASan) installs its disposition before
+// ordinary initializers -- keeps it, because displacing it would break its reports and
+// CPERR conversion is meaningless there.
+static void install_cperr_guard() {
+  struct sigaction old;
+  if(-1 == sigaction(SIGSEGV, NULL, &old)) {
+    perror("install_cperr_guard() fails to inspect SIGSEGV!");
+    exit(RT_CODE_LIBFAIL);
+  }
+  if((old.sa_flags & SA_SIGINFO) ? (old.sa_sigaction != cperr_guard_handler)
+                                 : (old.sa_handler != SIG_DFL)) {
+    return;
+  }
+  install_siginfo_handler(SIGSEGV, cperr_guard_handler,
+                          "install_cperr_guard() fails to install the SIGSEGV guard!");
+  cperr_guard_installed = 1;
+}
+
+struct cperr_guard_installer_t {
+  cperr_guard_installer_t() { install_cperr_guard(); }
+};
+static cperr_guard_installer_t cperr_guard_installer;
+#endif
 
 void FORCE_INLINE begin_catch_exception_common() {
   install_xcpt_handler(SIGSEGV, "begin_catch_nx_exception() fails to catch SIGSEGV!");
@@ -144,7 +244,15 @@ void end_catch_exception() {
     sigemptyset(&act.sa_mask);
     act.sa_flags = 0;
 
-    // install the default signal action
+    // install the default signal action, except that on Linux the static-init guard
+    // (when it owns SIGSEGV) takes the signal back, so an out-of-window CPERR is still
+    // classified
+    #if defined(__linux__)
+    if(cperr_guard_installed) {
+      install_siginfo_handler(SIGSEGV, cperr_guard_handler,
+                              "end_catch_nx_exception() fails to restore the SIGSEGV guard!");
+    } else
+    #endif
     if(-1 == sigaction(SIGSEGV, &act, NULL)) {
       perror("end_catch_nx_exception() fails to reset SIGSEGV!");
       exit(RT_CODE_LIBFAIL);

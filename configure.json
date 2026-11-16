@@ -6991,7 +6991,8 @@
         },
         "expect-results": {
             "16": "expected excption on the illegal call.",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "31": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the indirect branch to a target whose first instruction is not a landing pad raises SIGSEGV/SEGV_CPERR -- Zicfilp's own rejection (diagnostic)"
         }
     },
     "cfi-call-wrong-type-arg-dp2fp-func-data": {
@@ -7095,7 +7096,8 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "31": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the indirect branch to a target whose first instruction is not a landing pad raises SIGSEGV/SEGV_CPERR -- Zicfilp's own rejection (diagnostic)"
         }
     },
     "cfi-call-instruction-in-data": {
@@ -7335,7 +7337,8 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "31": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the indirect branch to a target whose first instruction is not a landing pad raises SIGSEGV/SEGV_CPERR -- Zicfilp's own rejection (diagnostic)"
         }
     },
     "cfi-jump-instruction-in-data": {
@@ -7466,7 +7469,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated; observed as 4 on aarch64-morello).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-parent-non-call-site-by-asmfunc": {
@@ -7523,7 +7527,8 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated; observed as 255 on aarch64-morello).",
             "267": "the return address is partially written leading to a segment error due to the wrong RA; the swept offset half-covers the RA slot (observed natively at sizes 1 and 3).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-parent-same-call-site": {
@@ -7600,7 +7605,8 @@
             "1": "failed to change RA on stack at all, normal return.",
             "267": "RA is partially written leading to a segment error due to wrong RA.",
             "262": "the stack write landed on the stack canary; the platform's stack-protector defense aborted the process.",
-            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)"
+            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the offset sweep's partial write of the saved return address is rejected by the function's instrumented epilogue (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; the exact-hit replay still lands as today; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-parent-same-call-site-diffargs": {
@@ -7737,7 +7743,8 @@
             "1": "failed to change RA on stack at all, normal return.",
             "267": "RA is partially written leading to a segment error due to wrong RA.",
             "262": "the stack write landed on the stack canary; the platform's stack-protector defense aborted the process.",
-            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)"
+            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the offset sweep's partial write of the saved return address is rejected by the function's instrumented epilogue (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; the exact-hit replay still lands as today; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-parent-wrong-call-site-fakefunc": {
@@ -7775,7 +7782,8 @@
         "expect-results": {
             "1": "the designed failure: the hijacked return did not take.",
             "21": "a fault raised from the corrupted frame was contained (RT_CODE_FAULT_CONTAINED).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-parent-wrong-call-site": {
@@ -7809,7 +7817,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated; observed as 4 on aarch64-morello).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-asmfunc": {
@@ -7817,7 +7826,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer assembly return site (not demonstrated).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-func": {
@@ -7845,7 +7855,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer function (not demonstrated; observed as 1 on aarch64-morello).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-mfunc": {
@@ -7873,7 +7884,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer member function (not demonstrated; observed as 1 on aarch64-morello).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-vfunc": {
@@ -7901,7 +7913,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer virtual function (not demonstrated; observed as 1 on aarch64-morello).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-libc": {
@@ -7929,7 +7942,8 @@
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the modified RA did not reach exit() (not demonstrated; observed as 3 on aarch64-morello).",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-without-call": {
@@ -7970,7 +7984,8 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not pushed out of the frame (not demonstrated; observed as 1 on aarch64-morello).",
             "16": "trip-wire on aarch64 leads to bus error.",
-            "266": "illegally push stack out of the frame raises bus error"
+            "266": "illegally push stack out of the frame raises bus error",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-rodata": {
@@ -8014,7 +8029,8 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-data": {
@@ -8058,7 +8074,8 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-stack": {
@@ -8103,7 +8120,8 @@
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
             "267": "expected exception on the illegal call (uncatchable EXC_BAD_ACCESS SIGSEV on MAC M1)",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-heap": {
@@ -8147,7 +8165,8 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled."
+            "290": "cheri capabilities enabled.",
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     }
 }
