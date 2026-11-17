@@ -122,16 +122,29 @@ Makefile
             <code>enable_aarch64_morello</code>,
             <code>--target=riscv64-unknown-freebsd -march=rv64gcxcheri -mabi=l64pc128d</code>
             for <code>enable_riscv64_cheri</code>, and
-            <code>-march=rv64gc_zicfilp_zicfiss -fcf-protection=full</code> for
+            <code>-march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM
+            -fPIE -pie</code> for
             <code>enable_riscv64_cfi</code> (RISC-V ISA control-flow integrity: landing pads
-            plus shadow stack). The riscv64 CFI switch is value-tested and refuses to build
+            plus shadow stack; the class self-arms the Zicfiss shadow stack at startup &mdash;
+            the main thread enables it, freezes every status bit behind a disarm canary,
+            verifies enforcement with <code>ssrdp</code>, and a runtime <code>ssrdp</code>
+            self-check guards against a dead arm entry &mdash; so it needs a CFI-capable
+            kernel, firmware and CPU and exits <code>RT_CODE_LIBFAIL</code> (20) where a
+            Zicfiss-capable platform refuses to arm it (a CPU without Zicfiss traps on the
+            first instrumented <code>sspush</code> regardless of arming); Zicfilp/LPE arming is deferred until a CFI-built libc exists, so the
+            three forward-edge declarations stay unfired on this class). The
+            <code>-fPIE</code>/<code>-pie</code> pair keeps the class's binaries
+            position-independent, matching the deployed corpus. The riscv64 CFI switch is
+            value-tested and refuses to build
             when <code>ARCH</code> is not <code>riscv64</code>, when the CET return-edge switch
             is also on (that flag has no architecture gate and would override
             <code>-fcf-protection=full</code>), or when the CHERI switch is on.
         </p>
 
         <p>
-            These switches configure flags only; they do not select a compiler. The default
+            These switches configure flags only &mdash; with one exception: the riscv64 CFI
+            class also links a startup self-arm into the support library, so its build carries
+            runtime behaviour, not just flags. None of them selects a compiler. The default
             toolchain (<code>g++</code> / <code>as</code>) rejects the Morello and CHERI options,
             so a build using them must also be pointed at toolchains that understand them
             &mdash; pass <code>CXX=</code> and <code>ASM=</code> on the <code>make</code> line,

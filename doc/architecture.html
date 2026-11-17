@@ -246,14 +246,20 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
                     scenario reaches it &mdash; on a PAuth build a forged return address
                     rejected by authentication raises <code>SIGILL</code>/<code>ILL_ILLOPC</code>,
                     which matches no registration), <code>20</code> (<code>RT_CODE_LIBFAIL</code>, a
-                    library configuration failure) and <code>21</code>
+                    library configuration failure &mdash; on the RISC-V ISA-CFI build class it
+                    also covers the startup self-arm's enable / lock / hardware-verification
+                    failure) and <code>21</code>
                     (<code>RT_CODE_FAULT_CONTAINED</code>, the fakefunc corruption's contained
                     fault). <code>30</code> (<code>RT_CODE_CFI_BCFI</code>) and <code>31</code>
                     (<code>RT_CODE_CFI_FCFI</code>) are the hardware control-flow-protection
                     deliveries: a <code>SIGSEGV</code> whose <code>si_code</code> is
                     <code>SEGV_CPERR</code>, raised by an armed control-flow-integrity check and
                     split by the support library into the backward edge (30, a shadow-stack
-                    mismatch) and the forward edge (31, a landing-pad mismatch). The constants
+                    mismatch) and the forward edge (31, a landing-pad mismatch). 30 is
+                    delivered on a build that actually armed the shadow stack (the
+                    <code>enable_riscv64_cfi</code> class arms itself at startup); 31 requires
+                    landing-pad enforcement that can arm, which needs a CFI-built libc and is
+                    not that class's platform. The constants
                     live in <code>lib/include/result.hpp</code>.</td>
             </tr>
             <tr>
@@ -325,7 +331,15 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
             own disposition) and converts a fault whose <code>si_signo</code> is
             <code>SIGSEGV</code> and whose <code>si_code</code> is <code>SEGV_CPERR</code> into
             30 or 31 before any registration is consulted; the in-window handler applies the
-            same first check. The edge is read from the faulting instruction. On riscv64 the
+            same first check. Arming is the platform's job, and where nothing arms it the
+            <code>enable_riscv64_cfi</code> class arms itself: a file-scope asm
+            <code>.init_array</code> entry enables the Zicfiss shadow stack, freezes every
+            status bit (a bitmask, with a disarm canary that must be refused), verifies
+            enforcement with <code>ssrdp</code>, and exits 20 where it cannot; the
+            catch-window path additionally re-reads <code>ssrdp</code> and exits 20 if the
+            arm entry never ran, so a dead arm entry is loud in the classes that open a
+            catch window (cases that never open one rely on the start-up arm's own exit 20).
+            The edge is read from the faulting instruction. On riscv64 the
             kernel reports the faulting instruction address in <code>si_addr</code> for both
             edges, so the instruction is classified by a single 16-bit load: a SYSTEM encoding
             (opcode bits <code>[6:0]</code> equal to <code>0x73</code>, which covers

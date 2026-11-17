@@ -142,10 +142,15 @@ The meaning of the result integer:
   `SIGILL`/`ILL_ILLOPC`, which matches no registration (`cfi-return-without-call`; the four
   `cfi-return-to-instruction-in-*` records reach the same diagnostic when the injected call's
   return fails authentication), `20` is a
-  library configuration failure, and `21` is the fakefunc corruption's contained fault. `30`
+  library configuration failure (on the RISC-V ISA-CFI build class it also covers the
+  startup self-arm's enable / lock / hardware-verification failure), and `21` is the
+  fakefunc corruption's contained fault. `30`
   and `31` are the hardware control-flow-protection deliveries — the backward edge (a shadow
   stack mismatch) and the forward edge (a landing-pad mismatch) — which the support library
-  splits from `SIGSEGV`/`SEGV_CPERR` so the two edges stay distinct verdicts. The constants
+  splits from `SIGSEGV`/`SEGV_CPERR` so the two edges stay distinct verdicts. `30` is
+  delivered on a build that actually armed the shadow stack (the RISC-V ISA-CFI class arms
+  itself at startup); `31` requires landing-pad enforcement that can arm, which needs a
+  CFI-built libc and is not that class's platform. The constants
   themselves live in `lib/include/result.hpp`.
 * 32-63: a runtime parameter was discovered: the value is the code minus 32. The scheduler
   stores it in `variables.json` and treats the case as successful, so later cases can consume

@@ -59,8 +59,9 @@ OPT_LEVEL       ?= O2
 #enable_aarch64_bti             = yes
 #
 # enable_riscv64_cfi needs a RISC-V GCC with Zicfilp/Zicfiss support (verified with
-# GCC 16.1.0; -fcf-protection is unsupported on the gcc-13 cross toolchains).  As with
-# every class flag here, presence is the switch: "=no" does not disable it.
+# GCC 16.1.0; -fcf-protection is unsupported on the gcc-13 cross toolchains).  Unlike
+# the ifdef-tested class flags above, this one is value-tested: "=yes" enables it and
+# "=no" disables it.
 
 # build plumbing
 
@@ -308,8 +309,8 @@ else
   endif
 
   ifdef enable_aslr_protection
-    CXXFLAGS += pie -fPIE
-    LDFLAGS  += -Wl, pie
+    CXXFLAGS += -pie -fPIE
+    LDFLAGS  += -Wl,-pie
   endif
 
   ifdef disable_aslr_protection
@@ -432,7 +433,9 @@ endif
 # Opt-in like the aarch64 hardware classes; the scheduler stays uninstrumented, so the
 # flags reach only the case builds.  The ARCH is pinned to riscv64 (plain riscv64 has no
 # -march, so the full march below is a clean override), and the conflicting class flags
-# are rejected rather than silently clobbered.
+# are rejected rather than silently clobbered.  The class self-arms the Zicfiss shadow
+# stack at startup; that requires a CFI-capable kernel/firmware and exits 20 where it
+# cannot arm.
 ifeq ($(enable_riscv64_cfi),yes)
   ifeq ($(enable_riscv64_cheri),yes)
     $(error enable_riscv64_cfi=yes conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp/Zicfiss)
@@ -443,8 +446,8 @@ ifeq ($(enable_riscv64_cfi),yes)
   ifneq ($(ARCH),riscv64)
     $(error enable_riscv64_cfi=yes requires ARCH=riscv64, not ARCH=$(ARCH))
   endif
-  CXXFLAGS := $(CXXFLAGS) -march=rv64gc_zicfilp_zicfiss -fcf-protection=full
-  OBJECT_CXXFLAGS += -march=rv64gc_zicfilp_zicfiss -fcf-protection=full
+  CXXFLAGS := $(CXXFLAGS) -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM -fPIE -pie
+  OBJECT_CXXFLAGS += -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM -fPIE
 endif
 
 CSB_TARGET_ARCH = $(ARCH)

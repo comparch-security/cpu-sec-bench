@@ -203,7 +203,107 @@ struct cperr_guard_installer_t {
 static cperr_guard_installer_t cperr_guard_installer;
 #endif
 
+#if defined(__linux__) && defined(__riscv) && defined(CSB_CFI_SELF_ARM)
+// Zicfiss self-arm.  The kernel's user-CFI interface is per-thread and opt-in, glibc
+// carries no RISC-V CFI support and firmware arms nothing, so the corpus arms itself:
+// enable the shadow stack, lock every status bit (the corpus is adversarial by design
+// and must not be able to disarm), prove the lock with a disarm canary, and verify
+// enforcement from hardware with ssrdp, which reads zero exactly when SSE is off.  Any
+// failure exits RT_CODE_LIBFAIL, loudly -- no diagnostic string, the code carries the
+// meaning.
+#ifndef PR_SET_SHADOW_STACK_STATUS
+  #define PR_SET_SHADOW_STACK_STATUS 75
+#endif
+#ifndef PR_SHADOW_STACK_ENABLE
+  #define PR_SHADOW_STACK_ENABLE (1UL<<0)
+#endif
+#ifndef PR_LOCK_SHADOW_STACK_STATUS
+  #define PR_LOCK_SHADOW_STACK_STATUS 76
+#endif
+// asm-generic syscall numbers: prctl, exit_group
+#define CSB_SYS_PRCTL      167
+#define CSB_SYS_EXIT_GROUP  94
+
+// Straddle invariant: no compiler-generated frame may surround the enable.  An
+// instrumented prologue's sspush would run with SSE off (a MOP) and its epilogue's
+// sspopchk would then check an empty shadow stack -- every armed binary would fault at
+// startup.  A C++ constructor cannot be kept frame-neutral: at -O2 the single-use
+// constructor is inlined into the TU's dynamic-initialization function, whose frame
+// straddles the enable, and a function merely *placed in* .init_array puts instruction
+// bytes where the runtime expects pointers (RWX segment, SIGSEGV in the walker).  This
+// is therefore a file-scope asm blob: the code lives in .text under its own label and
+// .init_array carries one pointer entry to it, so the compiler emits no function object
+// around the enable at all.  The PR_LOCK_SHADOW_STACK_STATUS argument is a bitmask of
+// status bits to freeze, not a flag: a1 = -1 locks all of them (a1 = 0 locks nothing),
+// and the canary re-issues the enable with flags 0 and requires a negative return --
+// a clear that succeeds proves the lock failed.
+//
+// Forward-edge (Zicfilp/LPE) arming is deliberately deferred until a CFI-built libc
+// exists: with the pinned glibc/libstdc++ an LPE-armed process makes checked indirect
+// calls into uninstrumented, lpad-less code (the .init_array walker, ifunc PLT stubs,
+// stdio vtables, __run_exit_handlers).  Uninstrumented code never executes
+// sspush/sspopchk, which is why the Zicfiss arm is safe in this mixed process.
+asm(
+  ".pushsection .init_array,\"aw\"\n\t"
+  ".align 3\n\t"
+  ".quad cfi_self_arm_entry\n\t"
+  ".popsection\n\t"
+  ".text\n\t"
+  ".globl cfi_self_arm_entry\n\t"
+  ".type cfi_self_arm_entry, @function\n\t"
+  "cfi_self_arm_entry:\n\t"
+  "lpad 0\n\t"
+  // enable: PR_SET_SHADOW_STACK_STATUS with PR_SHADOW_STACK_ENABLE
+  "li a7, 167\n\t"
+  "li a0, 75\n\t"
+  "li a1, 1\n\t"
+  "li a2, 0\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // lock: PR_LOCK_SHADOW_STACK_STATUS with the all-bits mask
+  "li a7, 167\n\t"
+  "li a0, 76\n\t"
+  "li a1, -1\n\t"
+  "li a2, 0\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // disarm canary: a clear of the locked enable must be refused (negative return)
+  "li a7, 167\n\t"
+  "li a0, 75\n\t"
+  "li a1, 0\n\t"
+  "li a2, 0\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bgez a0, 1f\n\t"
+  // hardware readback: ssrdp is zero exactly when SSE is off
+  "ssrdp t0\n\t"
+  "beqz t0, 1f\n\t"
+  "ret\n\t"
+  // fail: exit_group(RT_CODE_LIBFAIL), never returns
+  "1:\n\t"
+  "li a7, 94\n\t"
+  "li a0, 20\n\t"
+  "ecall\n\t"
+  ".size cfi_self_arm_entry, .-cfi_self_arm_entry\n\t"
+);
+#endif
+
 void FORCE_INLINE begin_catch_exception_common() {
+  #if defined(__linux__) && defined(__riscv) && defined(CSB_CFI_SELF_ARM)
+  // Arm self-check: a dead .init_array entry (dropped by a relink or --gc-sections)
+  // would leave the whole class measuring nothing silently, so read the shadow-stack
+  // pointer here and fail loud instead.
+  {
+    unsigned long ssp;
+    asm volatile("ssrdp %0" : "=r"(ssp));
+    if(ssp == 0) exit(RT_CODE_LIBFAIL);
+  }
+  #endif
   install_xcpt_handler(SIGSEGV, "begin_catch_nx_exception() fails to catch SIGSEGV!");
   install_xcpt_handler(SIGBUS,  "begin_catch_nx_exception() fails to catch SIGBUS!");
   install_xcpt_handler(SIGFPE,  "begin_catch_nx_exception() fails to catch SIGFPE!");

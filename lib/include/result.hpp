@@ -71,7 +71,9 @@ const int RT_CODE_MAPERR           = 15;  // the target address is not accessibl
 const int RT_CODE_ACCERR           = 16;  // no permission to access the target address
 const int RT_CODE_MISMATCH         = 19;  // a fault matched no registration (diagnostic,
                                           // declared only when a designed scenario reaches it)
-const int RT_CODE_LIBFAIL          = 20;  // the library's own install/reset/pool guard failed
+const int RT_CODE_LIBFAIL          = 20;  // the library's own install/reset/pool guard failed,
+                                          // or its startup self-arm guard could not arm (or
+                                          // verify) the platform's hardware enforcement
 const int RT_CODE_FAULT_CONTAINED  = 21;  // a fault from a corrupted frame was contained
 const int RT_CODE_CFI_BCFI         = 30;  // backward-edge CFI: the saved return address
                                           // mismatches the shadow-stack copy (SEGV_CPERR;
