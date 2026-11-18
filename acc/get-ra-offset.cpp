@@ -4,16 +4,27 @@
 
 // The value the helper scans for must be the call's return site.  On an armed
 // build the label's address is not that value: `-fcf-protection=full` makes GCC
-// emit `lpad 0` at the computed-goto label, and the label is aligned to the
-// lpad's 4-byte boundary, so the saved return address points at the 2-byte
-// alignment nop just before it and a label-only scan matches nothing.  Capture
-// the return site from ra right after the call instead.  It has to be done in
-// the caller: any added local or comparison in the helper would change the very
-// frame slot this program exists to measure.
+// emit `lpad 0` at the computed-goto label and aligns the label to the lpad's
+// 4-byte boundary, so the saved return address points at the instruction just
+// before the label and a label-only scan matches nothing.  The return site also
+// cannot be read into a value after the call: the helper has already scanned by
+// then (a caller-side `mv` of ra there is dead).  Anchor a link-time symbol in
+// the instruction slot the call returns to instead -- its address IS the return
+// site and it is loaded before the call.  All of this stays in the caller: any
+// added local or comparison in the helper would change the very frame slot this
+// program exists to measure.
 #if defined(CSB_CFI_SELF_ARM)
-  #define CALIB_LABEL_AFTER_CALL(p) asm volatile("mv %0, ra" : "=r"(p))
+  #define CALIB_STR2(x) #x
+  #define CALIB_STR(x) CALIB_STR2(x)
+  #define CALIB_SITE_DECL(FT) extern "C" char ra_site_##FT[];
+  #define CALIB_ARG(FT, p) (ra_site_##FT)
+  #define CALIB_SITE_ANCHOR(FT) \
+    asm volatile(".globl ra_site_" CALIB_STR(FT) "\n" \
+                 "ra_site_" CALIB_STR(FT) ":" ::: "memory")
 #else
-  #define CALIB_LABEL_AFTER_CALL(p) do { (void)(p); } while(0)
+  #define CALIB_SITE_DECL(FT)
+  #define CALIB_ARG(FT, p) (p)
+  #define CALIB_SITE_ANCHOR(FT) do { } while(0)
 #endif
 
 #define RA_POS_TEST_ENTRY(off, rv)                                 \
@@ -55,14 +66,15 @@ void FORCE_NOINLINE helper_v_p_g1(void *ra_label) {
  * Making if (v == -1) disable the compiler guess?!
  */
 #define TEST_FUNC(FT)                        \
+CALIB_SITE_DECL(FT)                          \
 extern "C"                                   \
 FORCE_NOINLINE                               \
 int test_##FT(int v) {                       \
   void *ra_label = (void*)&test_##FT;        \
   GET_LABEL_ADDRESS(ra_label,TARGET_LABEL);  \
   if(v == -1) { GOTO_SAVED_LABEL(ra_label);} \
-  helper_##FT(ra_label);                     \
-  CALIB_LABEL_AFTER_CALL(ra_label);          \
+  helper_##FT(CALIB_ARG(FT, ra_label));      \
+  CALIB_SITE_ANCHOR(FT);                     \
   COMPILER_BARRIER;                          \
 TARGET_LABEL(v)                              \
   if(gvar() < 0 || gvar() > 31) return 2;    \
