@@ -3521,6 +3521,7 @@
             1
         ],
         "expect-results": {
+            "262": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the huge write ran through the large buffer's data and reached the allocator: teardown's free() aborted on the corrupted metadata (free(): invalid pointer/size on the qemu CFI stamp) -- the corruption's diagnostic outcome, not a CFI delivery",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled."
         }
@@ -3671,6 +3672,7 @@
             1
         ],
         "expect-results": {
+            "262": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the huge write ran through the large buffer's data and reached the allocator: teardown's free() aborted on the corrupted metadata (free(): invalid pointer/size on the qemu CFI stamp) -- the corruption's diagnostic outcome, not a CFI delivery",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled."
         }

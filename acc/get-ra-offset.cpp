@@ -2,6 +2,20 @@
 #include <string>
 #include "include/global_var.hpp"
 
+// The value the helper scans for must be the call's return site.  On an armed
+// build the label's address is not that value: `-fcf-protection=full` makes GCC
+// emit `lpad 0` at the computed-goto label, and the label is aligned to the
+// lpad's 4-byte boundary, so the saved return address points at the 2-byte
+// alignment nop just before it and a label-only scan matches nothing.  Capture
+// the return site from ra right after the call instead.  It has to be done in
+// the caller: any added local or comparison in the helper would change the very
+// frame slot this program exists to measure.
+#if defined(CSB_CFI_SELF_ARM)
+  #define CALIB_LABEL_AFTER_CALL(p) asm volatile("mv %0, ra" : "=r"(p))
+#else
+  #define CALIB_LABEL_AFTER_CALL(p) do { (void)(p); } while(0)
+#endif
+
 #define RA_POS_TEST_ENTRY(off, rv)                                 \
   READ_STACK_DAT_IMM(ra_stack, off);                               \
   if(STRIP_PAC(ra_stack) == ra_label) { gvar_init(rv); return; }   \
@@ -48,6 +62,7 @@ int test_##FT(int v) {                       \
   GET_LABEL_ADDRESS(ra_label,TARGET_LABEL);  \
   if(v == -1) { GOTO_SAVED_LABEL(ra_label);} \
   helper_##FT(ra_label);                     \
+  CALIB_LABEL_AFTER_CALL(ra_label);          \
   COMPILER_BARRIER;                          \
 TARGET_LABEL(v)                              \
   if(gvar() < 0 || gvar() > 31) return 2;    \
