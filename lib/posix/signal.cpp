@@ -233,10 +233,11 @@ static cperr_guard_installer_t cperr_guard_installer;
 // bytes where the runtime expects pointers (RWX segment, SIGSEGV in the walker).  This
 // is therefore a file-scope asm blob: the code lives in .text under its own label and
 // .init_array carries one pointer entry to it, so the compiler emits no function object
-// around the enable at all.  The PR_LOCK_SHADOW_STACK_STATUS argument is a bitmask of
-// status bits to freeze, not a flag: a1 = -1 locks all of them (a1 = 0 locks nothing),
-// and the canary re-issues the enable with flags 0 and requires a negative return --
-// a clear that succeeds proves the lock failed.
+// around the enable at all.  On this ABI PR_LOCK_SHADOW_STACK_STATUS takes a1 = 0: the
+// RISC-V kernel has no status-bit mask -- any other argument is -EINVAL -- and the lock
+// freezes every status bit all-or-nothing.  The canary re-issues the enable with flags 0
+// and requires a negative return: a locked status refuses any modification, so a clear
+// that succeeds proves the lock failed.
 //
 // Forward-edge (Zicfilp/LPE) arming is deliberately deferred until a CFI-built libc
 // exists: with the pinned glibc/libstdc++ an LPE-armed process makes checked indirect
@@ -262,10 +263,10 @@ asm(
   "li a4, 0\n\t"
   "ecall\n\t"
   "bltz a0, 1f\n\t"
-  // lock: PR_LOCK_SHADOW_STACK_STATUS with the all-bits mask
+  // lock: PR_LOCK_SHADOW_STACK_STATUS (arg 0; the RISC-V lock takes no status mask)
   "li a7, 167\n\t"
   "li a0, 76\n\t"
-  "li a1, -1\n\t"
+  "li a1, 0\n\t"
   "li a2, 0\n\t"
   "li a3, 0\n\t"
   "li a4, 0\n\t"
