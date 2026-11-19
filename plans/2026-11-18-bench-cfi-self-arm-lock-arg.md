@@ -8,6 +8,7 @@
 | Issue | Status | Found | Resolved | Resolved By |
 |-------|--------|-------|----------|-------------|
 | [cfi-self-arm-lock-arg](../../defer-issue-cfi-self-arm-lock-arg.json) (filed by the env cycle `2026-11-17-env-riscv64-cfi-lanes`, tester round 4) | Resolved | 2026-11-18 | 2026-11-18 | this cycle — fix delivered and statically verified (see ## Final Results); the deferral report stays Open env-side until the armed observation |
+| 2026-11-19-bench-cfi-registry-armed-observations cross-reference — Resist scope creep into the R5 residue (undeclared 30s) — that is a separate bench amendment after the armed observation exists. | Resolved | 2026-11-19 | 2026-11-19 | plan 2026-11-19-bench-cfi-registry-armed-observations — this plan is that separate bench amendment: the armed observation exists (round-7 stamps at 182652b) and the 25 armed-class observations, including the calibrator 30s and the undeclared qemu family, are now declared from it. |
 
 ## Guidance for Coder
 
