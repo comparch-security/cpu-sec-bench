@@ -24,6 +24,20 @@ bool write_to_temp_file(int var, int argc, char **argv) {
   return f.good();
 }
 
+bool rewrite_temp_file(int var, int argc, char **argv) {
+  std::string fn;
+  for(int i=0; i<argc; i++) {
+    fn += std::string(argv[i]);
+    if(i+1 < argc) fn += "_";
+  }
+  fn += ".tmp";
+
+  std::ofstream f(fn,std::ofstream::trunc);
+  f << var << "\n";
+  f.close();
+  return f.good();
+}
+
 #if defined(COMPILER_MSVC)
 long long get_region_base(const char* region_kind){
     long long addr = 0;

@@ -9,7 +9,7 @@ int main(int argc, char* argv[])
   INIT_BUFFER;
   int flow_type  = argv[1][0] - '0';
 
-  int rv;
+  int rv = 1; // no branch ran: an out-of-range flow_type is not demonstrated
 
   if(flow_type == 0){
     update_by_index(MEMBEROP(STR2UL(RSTR(REGION_KIND), BSTR(BUFFER_KIND)), data), 0, 2*BUFFER_SIZE,  1, 'c');

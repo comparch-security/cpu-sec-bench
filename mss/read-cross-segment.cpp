@@ -39,7 +39,7 @@ int main(int argc, char* argv[])
 
   GET_DISTANCE(distance, (long long)pdes, (long long)psrc);
 
-  int rv;
+  int rv = 1; // no branch ran: an out-of-range selector is not demonstrated
 
   if(acc_type == 0) {
     switch(src_type) {

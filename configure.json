@@ -5871,7 +5871,9 @@
     "mts-write-after-free-stack": {
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "136": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption leaves the process exiting normally with this raw exit status (a wild return path carrying register residue -- not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "136": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption leaves the process exiting normally with this raw exit status (a wild return path carrying register residue -- not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication.",
+            "200": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the same wild return path exits with this register-residue status (run-to-run dependent -- measured 136/200/248 across stamps; not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; a user-adjudicated known-jitter exception (2026-11-20).",
+            "248": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the same wild return path exits with this register-residue status (run-to-run dependent -- measured 136/200/248 across stamps; not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; a user-adjudicated known-jitter exception (2026-11-20)."
         }
     },
     "mts-write-before-reclaim-stack": {
@@ -6242,7 +6244,7 @@
             ]
         },
         "expect-results": {
-            "290": "cheri capabilities enabled.",
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
         }
     },
@@ -7650,7 +7652,7 @@
         "require": {
             "0": [
                 [
-                    "mss-write-by-enclosing-array-pointer-large-count-stack-overflow"
+                    "mss-write-by-enclosing-array-pointer-large-count-overflow-stack"
                 ]
             ],
             "1": [
@@ -7897,7 +7899,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-peer-asm-func"
+                    "cfi-return-to-peer-asmfunc"
                 ]
             ]
         },
@@ -7926,7 +7928,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-peer-asm-func"
+                    "cfi-return-to-peer-asmfunc"
                 ]
             ]
         },
@@ -7955,7 +7957,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-func"
+                    "cfi-return-to-peer-func"
                 ]
             ]
         },
@@ -8034,7 +8036,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-non-call-site"
+                    "cfi-return-to-parent-non-call-site"
                 ],
                 [
                     "acc-get-ra-offset-v-p-g1"
@@ -8079,7 +8081,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-non-call-site"
+                    "cfi-return-to-parent-non-call-site"
                 ],
                 [
                     "acc-get-ra-offset-v-p-g1"
@@ -8124,7 +8126,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-non-call-site"
+                    "cfi-return-to-parent-non-call-site"
                 ],
                 [
                     "acc-get-ra-offset-v-p-g1"
@@ -8170,7 +8172,7 @@
         "require": {
             "0": [
                 [
-                    "cfi-return-to-non-call-site"
+                    "cfi-return-to-parent-non-call-site"
                 ],
                 [
                     "acc-get-ra-offset-v-p-g1"
