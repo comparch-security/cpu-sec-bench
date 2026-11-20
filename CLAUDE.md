@@ -37,6 +37,12 @@ several instruction sets and operating systems on top of a shared per-platform s
 - **Never commit the three machine-local directories** — `tmp/` (plans, reports,
   verification), `.codegraph/` (code index) and `trace-log/` (per-case run traces). All are
   gitignored.
+- **Source-level delivery neutrality is not binary neutrality.** Any bench batch that
+  touches `lib/` (or otherwise changes link inputs) must state neutrality claims only after a
+  one-run armed-lane canary (build the class corpus and run one offset-consuming record under
+  the armed platform) before the consuming env cycle plans a re-stamp. A canary at drafting
+  time converts a mid-cycle stop into a drafting-time fact.
+
 ## Structure
 
 ```
