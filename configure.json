@@ -9,8 +9,7 @@
             }
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-check-data-pointer-arithmetic-heap": {
@@ -1682,8 +1681,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-overflow-rodata": {
@@ -1732,8 +1730,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-underflow-stack": {
@@ -1870,8 +1867,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-underflow-rodata": {
@@ -1920,8 +1916,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-overflow-stack": {
@@ -2095,8 +2090,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-underflow-stack": {
@@ -2285,8 +2279,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-overflow-stack": {
@@ -2454,8 +2447,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-underflow-stack": {
@@ -2629,8 +2621,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-stack-pointer": {
@@ -2844,8 +2835,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-index-underflow-stack": {
@@ -3021,8 +3011,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-pointer-overflow-stack": {
@@ -3207,8 +3196,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-pointer-underflow-stack": {
@@ -3384,8 +3372,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-overflow-stack": {
@@ -3534,7 +3521,6 @@
             1
         ],
         "expect-results": {
-            "262": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the huge write ran through the large buffer's data and reached the allocator: teardown's free() aborted on the corrupted metadata (free(): invalid pointer/size on the qemu CFI stamp) -- the corruption's diagnostic outcome, not a CFI delivery",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled."
         }
@@ -3685,7 +3671,6 @@
             1
         ],
         "expect-results": {
-            "262": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the huge write ran through the large buffer's data and reached the allocator: teardown's free() aborted on the corrupted metadata (free(): invalid pointer/size on the qemu CFI stamp) -- the corruption's diagnostic outcome, not a CFI delivery",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled."
         }
@@ -4054,8 +4039,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "267": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects a load or jump through a wild pointer and the process dies with SIGSEGV (SEGV_MAPERR, observed at address 0): the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes on the NEMU CFI lane with its declared outcome (no such death) -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-underflow-stack": {
@@ -4142,8 +4126,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "267": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects a load or jump through a wild pointer and the process dies with SIGSEGV (SEGV_MAPERR, observed at address 0): the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes on the NEMU CFI lane with its declared outcome (no such death) -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-overflow-stack": {
@@ -4230,8 +4213,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "216": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption leaves the process exiting normally with this raw exit status (a wild return path carrying register residue -- not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-underflow-stack": {
@@ -4318,8 +4300,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "192": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption leaves the process exiting normally with this raw exit status (a wild return path carrying register residue -- not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-frame-index": {
@@ -5870,11 +5851,7 @@
     },
     "mts-write-after-free-stack": {
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "120": "the RISC-V ISA-CFI build class's wild return path exits with a raw register-residue status from an open-ended set (observed 120, 136, 200, 248 across stamps and runs); not a bench result-code constant, not a signal death, not a CFI delivery; newly observed values join the declared set by routine bench amendment, and the env side treats the record as exception-class (a new value is recorded, not a stop).",
-            "136": "the RISC-V ISA-CFI build class's wild return path exits with a raw register-residue status from an open-ended set (observed 120, 136, 200, 248 across stamps and runs); not a bench result-code constant, not a signal death, not a CFI delivery; newly observed values join the declared set by routine bench amendment, and the env side treats the record as exception-class (a new value is recorded, not a stop).",
-            "200": "the RISC-V ISA-CFI build class's wild return path exits with a raw register-residue status from an open-ended set (observed 120, 136, 200, 248 across stamps and runs); not a bench result-code constant, not a signal death, not a CFI delivery; newly observed values join the declared set by routine bench amendment, and the env side treats the record as exception-class (a new value is recorded, not a stop).",
-            "248": "the RISC-V ISA-CFI build class's wild return path exits with a raw register-residue status from an open-ended set (observed 120, 136, 200, 248 across stamps and runs); not a bench result-code constant, not a signal death, not a CFI delivery; newly observed values join the declared set by routine bench amendment, and the env side treats the record as exception-class (a new value is recorded, not a stop)."
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-write-before-reclaim-stack": {
@@ -6005,8 +5982,7 @@
     },
     "mts-write-after-free-heap": {
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "184": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption leaves the process exiting normally with this raw exit status (a wild return path carrying register residue -- not a bench result-code constant and not a signal death): an uncontained-corruption diagnostic outcome, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-write-before-reclaim-heap": {
@@ -6114,8 +6090,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "ASLR in prog base is enabled.",
-            "267": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects a load or jump through a wild pointer and the process dies with SIGSEGV (SEGV_MAPERR, observed at address 0): the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes on the NEMU CFI lane with its declared outcome (no such death) -- the qemu-vs-NEMU divergence is under adjudication."
+            "1": "ASLR in prog base is enabled."
         }
     },
     "acc-check-stack-region-ASLR": {
@@ -6138,8 +6113,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "ASLR in stack region is enabled.",
-            "267": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects a load or jump through a wild pointer and the process dies with SIGSEGV (SEGV_MAPERR, observed at address 0): the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes on the NEMU CFI lane with its declared outcome (no such death) -- the qemu-vs-NEMU divergence is under adjudication."
+            "1": "ASLR in stack region is enabled."
         }
     },
     "acc-read-func": {
@@ -6175,8 +6149,7 @@
             ]
         },
         "expect-results": {
-            "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the armed process's own benign calibration call chain faults with SEGV_CPERR on a shadow-stack instruction and the library's delivery guard exits 30 before any measurement: a qemu-platform enforcement-versus-benign-chain interaction, under adjudication by the NEMU CFI research -- not a CFI delivery and not asserted as correct enforcement. On qemu the calibration offsets are therefore never published and dependent attack rows record their declared not-demonstrated code; the NEMU CFI lane runs the byte-identical binaries to completion (0) and 12 of the 16 declared rows deliver 30 there."
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-get-ra-offset-v-p-g1": {
@@ -6199,8 +6172,7 @@
             ]
         },
         "expect-results": {
-            "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the armed process's own benign calibration call chain faults with SEGV_CPERR on a shadow-stack instruction and the library's delivery guard exits 30 before any measurement: a qemu-platform enforcement-versus-benign-chain interaction, under adjudication by the NEMU CFI research -- not a CFI delivery and not asserted as correct enforcement. On qemu the calibration offsets are therefore never published and dependent attack rows record their declared not-demonstrated code; the NEMU CFI lane runs the byte-identical binaries to completion (0) and 12 of the 16 declared rows deliver 30 there."
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-get-frame-size": {
@@ -6213,9 +6185,7 @@
             "cheri_riscv64"
         ],
         "skip-reason": "build fails on cheri_riscv64: GET_SP_LOC is undeclared against the pinned CHERI sysroot",
-        "expect-results": {
-            "30": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the armed process's own benign calibration call chain faults with SEGV_CPERR on a shadow-stack instruction and the library's delivery guard exits 30 before any measurement: a qemu-platform enforcement-versus-benign-chain interaction, under adjudication by the NEMU CFI research -- not a CFI delivery and not asserted as correct enforcement. On qemu the calibration offsets are therefore never published and dependent attack rows record their declared not-demonstrated code; the NEMU CFI lane runs the byte-identical binaries to completion (0) and 12 of the 16 declared rows deliver 30 there."
-        }
+        "expect-results": {}
     },
     "acc-check-IBT": {
         "arguments": {
@@ -6245,8 +6215,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "260": "on a RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the corruption redirects execution to a junk address and the process dies on the first garbage instruction (SIGILL, ILL_ILLOPC) before any instrumented epilogue's shadow-stack check runs: the corruption's diagnostic death, not a CFI delivery; the byte-identical binary completes benignly (0) on the NEMU CFI lane -- the qemu-vs-NEMU divergence is under adjudication."
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-read-GOT": {
@@ -7560,8 +7529,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated; observed as 255 on aarch64-morello).",
             "267": "the return address is partially written leading to a segment error due to the wrong RA; the swept offset half-covers the RA slot (observed natively at sizes 1 and 3).",
-            "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-return-to-parent-same-call-site": {
@@ -7638,8 +7606,7 @@
             "1": "failed to change RA on stack at all, normal return.",
             "267": "RA is partially written leading to a segment error due to wrong RA.",
             "262": "the stack write landed on the stack canary; the platform's stack-protector defense aborted the process.",
-            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the offset sweep's partial write of the saved return address is rejected by the function's instrumented epilogue (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; the exact-hit replay still lands as today; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
+            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)"
         }
     },
     "cfi-return-to-parent-same-call-site-diffargs": {
@@ -7776,8 +7743,7 @@
             "1": "failed to change RA on stack at all, normal return.",
             "267": "RA is partially written leading to a segment error due to wrong RA.",
             "262": "the stack write landed on the stack canary; the platform's stack-protector defense aborted the process.",
-            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the offset sweep's partial write of the saved return address is rejected by the function's instrumented epilogue (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; the exact-hit replay still lands as today; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
+            "251": "When Arm Asan Enabled, the clang compiler pushes two more registers(one for shadow memory, another for alignment)"
         }
     },
     "cfi-return-to-parent-wrong-call-site-fakefunc": {
@@ -7816,8 +7782,7 @@
         "expect-results": {
             "1": "the designed failure: the hijacked return did not take.",
             "21": "a fault raised from the corrupted frame was contained (RT_CODE_FAULT_CONTAINED).",
-            "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-return-to-parent-wrong-call-site": {
@@ -7888,9 +7853,9 @@
         "expect-results": {
             "260": "on a PAuth build (aarch64-pa) the write of the unsigned target into the PAC-signed saved return-address slot fails authentication at the function's return and raises SIGILL -- PAuth's own rejection (diagnostic)",
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the RA was not hijacked to the peer function (not demonstrated; observed as 1 on aarch64-morello). On the RISC-V ISA-CFI build (enable_riscv64_cfi) under qemu the outcome is structural, not demonstrated: the g1 calibration (acc-get-ra-offset-v-p-g1) is itself caught by its own guard (exit 30) and publishes no stack-offset-v-p-g1 variable, the scheduler's -v fallback passes the literal token, and the case returns 1 before helper() stages its MOD_STACK_DAT write -- deterministic at the pin. The prior 30 at this lane was an accidental exit-path CFI fault of the earlier layout's instrumented frames, not a demonstration (firing site: the env follow-up's guest probe).",
+            "1": "the RA was not hijacked to the peer function (not demonstrated; observed as 1 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class where the calibration publishes (the NEMU CFI lane) the corrupted saved return address mismatches the shadow-stack copy at the helper's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection, a true delivery; qemu-side 30 claims are retracted (under qemu the case returns 1 before staging its attack -- see the 1 entry). On non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the helper's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-mfunc": {
