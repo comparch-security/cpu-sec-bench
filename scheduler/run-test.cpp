@@ -539,8 +539,18 @@ int run_cmd(char *argv[], char **runv, long long& time_count) {
 
 char ** argv_conv(const std::string &cmd, const str_list_t &args) {
   int i = 0;
+  if(i >= 32 || cmd.size() >= 256) {
+    std::cerr << "Parse abnormality: argument " << i << " exceeds the scheduler's 32x256 argv pool" << std::endl;
+    exit(1);
+  }
   strcpy(arg_pool[i++], cmd.c_str());
-  for(const auto& a:args) strcpy(arg_pool[i++],a.c_str());
+  for(const auto& a:args) {
+    if(i >= 32 || a.size() >= 256) {
+      std::cerr << "Parse abnormality: argument " << i << " exceeds the scheduler's 32x256 argv pool" << std::endl;
+      exit(1);
+    }
+    strcpy(arg_pool[i++],a.c_str());
+  }
   for(int j=0; j<i; j++) gargv[j]=arg_pool[j];
   gargv[i] = NULL;
   return gargv;

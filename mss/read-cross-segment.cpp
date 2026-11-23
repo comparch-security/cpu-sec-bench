@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
   long long distance   = 0;
 
   const char *psrc = NULL, *pdes = NULL;
-  char tc;
+  char tc = '?'; // no des_type branch ran: an out-of-range selector is not demonstrated
 
   switch(src_type) {
   case 0: psrc = buffer_stack.data; break;

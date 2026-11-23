@@ -79,7 +79,9 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
                 <code>"arguments": ["-roffset"]</code> with <code>"offset": [0, 8, 1]</code>
                 launches the program eight times, once per value; <code>-l</code> takes a value
                 list; <code>-v</code> substitutes a runtime variable discovered earlier in the
-                run.
+                run. The expanded vector is bounded by the scheduler's fixed 32x256 argv pool:
+                an argument count or length exceeding it aborts the run with a named
+                <code>Parse abnormality</code> before any case process is spawned.
             </li>
             <li>
                 <strong>Gate on prerequisites.</strong> The <code>require</code> property is a
