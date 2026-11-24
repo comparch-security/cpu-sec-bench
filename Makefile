@@ -13,6 +13,18 @@ else
   endif
 endif
 
+# Flag-selected targets resolve ARCH before any ARCH-dependent variable or
+# conditional is evaluated.  Previously the forcing sat further down this
+# file, and a flag-only invocation kept the host ARCH in independent_assembly,
+# rubbish and the x86_64-gated option blocks
+# (defer-issue-makefile-arch-parse-order-residual).
+ifdef enable_riscv64_cheri
+  ARCH := cheri_riscv64
+endif
+ifdef enable_aarch64_morello
+  ARCH := aarch64
+endif
+
 # set variables
 OPT_LEVEL       ?= O2
 
@@ -244,9 +256,10 @@ else
   LIB_LDFLAGS       :=
   OBJDUMPFLAGS      := -D -l -S
   DYNCFI_OPTION     := -Llib/common/ -Wl,-rpath,lib/common/ -lcfi
-  # enable_riscv64_cheri forces ARCH to cheri_riscv64 further down this file,
-  # after this selection has already been made; fold the flag in so the
-  # extractor follows the ARCH the build actually uses
+  # The cheri flag forces ARCH to cheri_riscv64 at the top of this file, before
+  # this selection is made; the fold is retained so the flag stays authoritative
+  # for the extractor's selection even when a command-line ARCH assignment would
+  # otherwise override the makefile's
   # (defer-issue-cheri-riscv64-opcode-extraction-deploy-abort).
   func-opcode-arch := $(if $(enable_riscv64_cheri),cheri_riscv64,$(ARCH))
   func-opcode-gen   := ./script/get_x64_func_inst.sh
@@ -396,7 +409,6 @@ else
 endif
 
 ifdef enable_riscv64_cheri
-  ARCH := cheri_riscv64
   # The CTSRD clang defaults to the host triple and then rejects -mabi=,
   # so --target is mandatory on every path (C++, object C++, and assembly).
   CXXFLAGS += --target=riscv64-unknown-freebsd -mno-relax -march=rv64gcxcheri -mabi=l64pc128d -cheri-bounds=very-aggressive
@@ -406,7 +418,6 @@ ifdef enable_riscv64_cheri
 endif
 
 ifdef enable_aarch64_morello
-  ARCH        := aarch64
   # The Morello clang defaults to the host triple and then rejects -mabi=,
   # so --target is mandatory on every path (C++, object C++, and assembly).
   CXXFLAGS += --target=aarch64-unknown-freebsd -march=morello -mabi=purecap -cheri-bounds=very-aggressive

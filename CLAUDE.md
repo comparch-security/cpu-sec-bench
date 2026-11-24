@@ -181,8 +181,8 @@ consumes as `-vstack-offset-v-p-g1`.
 **`configure.json` record fields.** `program` (source basename, defaulting to the record key),
 `conf-macro` (per-variant macro values), `arguments` / `default_args`, `require` /
 `require-comment`, `skip` / `skip-reason` (platforms the record is not runnable on, matched
-against the scheduler's baked arch token; the shipped registry declares rows for
-`mss-write-by-stack-pointer` and `acc-get-frame-size` on `cheri_riscv64` and for
+against the scheduler's baked arch token; the shipped registry declares a row for
+`mss-write-by-stack-pointer` on `cheri_riscv64` and for
 `cfi-call-mid-func` on `aarch64-morello` — a Morello row names the distinct token
 `aarch64-morello`, never plain `aarch64`, and each reason states the build failure's technical
 cause; a skip propagates through `require`, ending a dependent variant whose groups the skipped
@@ -216,7 +216,8 @@ configuration, requiring elevation.
   drifted from the code.** It states 221 test cases, and it names cases by their pre-rename
   forms (`read-cross-page-index`, `spray-cross-object-stack`) where `configure.json` now
   carries the `mss-` prefix (`mss-read-cross-page-index-stack`, …); the authoritative record set is
-  `configure.json` itself (`script/check_catalog.py` derives the current totals). Not every name in it is stale — `mts-double-free`, for one,
+  `configure.json` itself (`script/check_catalog.py` derives the current totals). The file itself
+  carries a frozen-record header stating exactly this (2026-11-24). Not every name in it is stale — `mts-double-free`, for one,
   is still current — so check any name against `configure.json` rather than assuming.
 - [doc/content.html](doc/content.html) — entry point for the documentation tree.
 - [doc/architecture.html](doc/architecture.html) — how the bench works, in full detail.

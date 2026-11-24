@@ -11,7 +11,7 @@
 | Issue | Status | Found | Resolved | Resolved By |
 |-------|--------|-------|----------|-------------|
 | [read-cross-segment-uninitialised-tc](./tmp/reports/defer-issue-read-cross-segment-uninitialised-tc.json) | Open | 2026-11-20 | — | Coder finding at Step 1 — pre-existing uninitialised `char tc;` (`read-cross-segment.cpp:24`), single carrier, unreachable via shipped selectors, out of Step 1's file list; deferred standalone 2026-11-20 (transferred from the plan-scoped twin) |
-| [missing-coder-checks](./tmp/reports/defer-issue-missing-coder-checks.json) | Open | 2026-11-20 | — | Process note — Steps 1–5 carried no coder-verifiable check tags; the round self-devised equivalent checks (all passed); no in-cycle rework; deferred standalone 2026-11-20 (transferred from the plan-scoped twin) |
+| [missing-coder-checks](./tmp/reports/defer-issue-missing-coder-checks.json) | Resolved | 2026-11-20 | 2026-11-24 | plan 2026-11-24-bench-deferral-disposition-batch: user-confirmed won't-fix (terminal plan; the tagging rule is standing planner doctrine); the report retires via the adopting plan's /update-and-commit hand-off |
 | [mss-rv-uninitialised](./tmp/reports/defer-issue-mss-rv-uninitialised.json) | Resolved | — | 2026-11-20 | Step 1 — tester gate S1: all four `int rv = 1;` in the sibling comment form, no bare `int rv;` remains, selector-range membership holds for every shipped argument |
 | [dangling-require-names](./tmp/reports/defer-issue-dangling-require-names.json) | Resolved | — | 2026-11-20 | Step 2 — tester gate R1–R4: the four pre-rename names occur nowhere, all 246 records' requires resolve acyclically, exactly the eight records regained |
 | [acc-check-ibt-stale-290-declaration](./tmp/reports/defer-issue-acc-check-ibt-stale-290-declaration.json) | Resolved | — | 2026-11-20 | Step 3 — tester gate C1 + stamps K5–K7: `{99,260}` declared with the class-standard wording, 290 gone from the record, retained in the vocabulary, recorded nowhere, zero classification moves |
@@ -326,8 +326,8 @@ deferral envelopes are deleted by `/update-and-commit` Step 9.6 (user-executed).
   carrier, unreachable via shipped selectors; filed standalone 2026-11-20 (transferred
   from its plan-scoped twin); fix convention = the Step 1 `rv` treatment.
 - [defer-issue-missing-coder-checks.json](./tmp/reports/defer-issue-missing-coder-checks.json)
-  — plan-authoring note: future plans tag every coder step with a coder-verifiable
-  check; no in-cycle rework.
+  — ~~plan-authoring note: future plans tag every coder step with a coder-verifiable
+  check; no in-cycle rework.~~ Resolved 2026-11-24 by plan 2026-11-24-bench-deferral-disposition-batch: user-confirmed won't-fix (terminal plan; the tagging rule is standing planner doctrine); the report retires via the adopting plan's /update-and-commit hand-off.
 
 ### Hand-offs and notes
 

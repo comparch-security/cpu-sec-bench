@@ -1,5 +1,15 @@
 # The Internals of the test bench
 
+> **Status: historical record (frozen 2026-11-24).** This narrative is kept as
+> written and is not maintained: the case counts and per-section totals below
+> reflect the suite at its writing time and drift as the registry evolves, and
+> some case names predate the current category prefixes (for example
+> `read-cross-page-index` is now `mss-read-cross-page-index-stack`). The
+> authoritative record set is `configure.json`; current totals derive on
+> demand via `script/check_catalog.py`. Listing 1's narrative predates the
+> current shared-constant delivery of the return-to-wrong-call-site result
+> (see `lib/include/result.hpp` for the result-code vocabulary).
+
 ## Summary of test cases
 
 The initial test suite for memory safety currently contains 221 test cases covering spatial, temporal and type safety of memory, memory access control, pointer integrity and control-flow integrity. Each type of vulnerabilities and their related defenses have been individually evaluated by one or more test cases. 

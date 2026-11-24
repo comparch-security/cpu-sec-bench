@@ -154,9 +154,10 @@ Makefile
             purecap build additionally needs the compiler's purecap sysroot, passed through
             <code>CXX=</code> (for example
             <code>--sysroot=&lt;sdk&gt;/sysroot-riscv64-purecap</code>); the riscv64 CHERI build
-            also passes <code>ARCH=cheri_riscv64</code> on the <code>make</code> line, because the
-            independent-assembly object is selected from <code>ARCH</code> before the switch
-            forces it.
+            also passes <code>ARCH=cheri_riscv64</code> on the <code>make</code> line &mdash;
+            belt-and-braces now that the switch blocks force <code>ARCH</code> at the top of
+            the Makefile, and the way to pin the composition against a conflicting
+            <code>ARCH</code> inherited from the environment.
         </p>
 
         <p>

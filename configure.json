@@ -6181,10 +6181,6 @@
                 "frame-size"
             ]
         },
-        "skip": [
-            "cheri_riscv64"
-        ],
-        "skip-reason": "build fails on cheri_riscv64: GET_SP_LOC is undeclared against the pinned CHERI sysroot",
         "expect-results": {}
     },
     "acc-check-IBT": {
