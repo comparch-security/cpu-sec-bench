@@ -7980,7 +7980,8 @@
             "1": "the RA was not pushed out of the frame (not demonstrated; observed as 1 on aarch64-morello).",
             "16": "trip-wire on aarch64 leads to bus error.",
             "266": "illegally push stack out of the frame raises bus error",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
+            "260": "on aarch64-morello the case's pushed-out-frame return attack dies on a raw SIGILL (256+4) -- Morello's own rendering of this family (the sibling ports declare 16/266 bus-error renderings; this port's death is a signal the case's SIGBUS trip-wire does not catch, so it renders raw), reproducible across pins and payload generations (observed at the f4c916a-era stamp 20261024T134855Z, held undeclared by the 2026-10-25 intent check for one guest-side observation, and re-measured at 0eb79b6 stamp 20261124T174337Z during the eleven-lane re-stamp) -- the held observation, declared as a diagnostic, not a CFI delivery"
         }
     },
     "cfi-return-to-instruction-in-rodata": {
