@@ -1,6 +1,7 @@
 /tmp/
 /.codegraph/
 /trace-log/
+/build/
 __pycache__/
 test/*
 *.exe

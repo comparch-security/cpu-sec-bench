@@ -124,21 +124,33 @@ Makefile
             for <code>enable_riscv64_cheri</code>, and
             <code>-march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM
             -fPIE -pie</code> for
-            <code>enable_riscv64_cfi</code> (RISC-V ISA control-flow integrity: landing pads
-            plus shadow stack; the class self-arms the Zicfiss shadow stack at startup &mdash;
+            <code>enable_riscv64_cfi=yes</code> and
+            <code>-march=rv64gc_zicfilp -fcf-protection=branch -DCSB_CFI_SELF_ARM_LP
+            -static ...</code> for <code>enable_riscv64_cfi=zicfilp</code> (RISC-V ISA
+            control-flow integrity, two conditions. The armed condition self-arms the
+            Zicfiss shadow stack at startup &mdash;
             the main thread enables it, freezes every status bit behind a disarm canary,
             verifies enforcement with <code>ssrdp</code>, and a runtime <code>ssrdp</code>
             self-check guards against a dead arm entry &mdash; so it needs a CFI-capable
             kernel, firmware and CPU and exits <code>RT_CODE_LIBFAIL</code> (20) where a
             Zicfiss-capable platform refuses to arm it (a CPU without Zicfiss traps on the
-            first instrumented <code>sspush</code> regardless of arming); Zicfilp/LPE arming is deferred until a CFI-built libc exists, so the
-            three forward-edge declarations stay unfired on this class). The
-            <code>-fPIE</code>/<code>-pie</code> pair keeps the class's binaries
+            first instrumented <code>sspush</code> regardless of arming); its dynamic glibc
+            cannot survive process-wide landing-pad arming, so the forward-edge deliveries
+            stay unfired on that condition. The <code>zicfilp</code> condition is the
+            forward-edge platform: landing-pad enforcement is armed process-wide through the
+            kernel's CFI <code>prctl</code> interface (advertisement read, enable + lock,
+            disarm canary, status readback &mdash; exit 20 where any step fails), which is
+            survivable only on a CFI-instrumented libc, so the condition links fully static
+            against a musl sysroot and musl-targeted libstdc++/libgcc staged at
+            <code>MUSL_CFI_ROOT</code> (default <code>build/musl-cfi/</code>) and its
+            binaries are non-PIE; its deliveries are measured by the consuming environment's
+            runs). The
+            <code>-fPIE</code>/<code>-pie</code> pair keeps the armed condition's binaries
             position-independent, matching the deployed corpus. The riscv64 CFI switch is
-            value-tested and refuses to build
+            value-tested in both conditions and refuses to build
             when <code>ARCH</code> is not <code>riscv64</code>, when the CET return-edge switch
             is also on (that flag has no architecture gate and would override
-            <code>-fcf-protection=full</code>), or when the CHERI switch is on.
+            the class's <code>-fcf-protection</code> level), or when the CHERI switch is on.
         </p>
 
         <p>
@@ -167,7 +179,10 @@ Makefile
             <code>CXX</code>/<code>ASM</code>/<code>OBJDUMP</code> and <code>ARCH=riscv64</code>
             in the environment: the scheduler spawns its child <code>make</code> runs without
             those values on the command line, and the class's architecture guard reads
-            <code>ARCH</code>.
+            <code>ARCH</code>. The <code>zicfilp</code> condition additionally needs the
+            musl-CFI staging in place at <code>MUSL_CFI_ROOT</code> before any case build;
+            building that staging is venue work owned by the consuming environment repo, and
+            the Makefile's class-block comment carries the pins and the staging layout.
         </p>
 
         <h2>What a test case links against</h2>

@@ -292,6 +292,109 @@ asm(
   "ecall\n\t"
   ".size cfi_self_arm_entry, .-cfi_self_arm_entry\n\t"
 );
+#elif defined(__linux__) && defined(__riscv) && defined(CSB_CFI_SELF_ARM_LP)
+// Zicfilp (forward-edge / landing-pad) self-arm, the LP counterpart of the Zicfiss
+// block above.  LPE is process-wide at arm time, so this class links an instrumented
+// libc (the Makefile's =zicfilp class builds against musl + libstdc++ compiled with
+// -fcf-protection=branch); an uninstrumented libc would fault at its first indirect
+// call.  The interface is the same per-thread, opt-in kernel prctl(); glibc and the
+// firmware arm nothing, so the corpus arms itself: read the landing-pad status to
+// confirm Zicfilp is advertised (a negative PR_GET_CFI return is the "not enabled"
+// signature), enable and lock it, prove the lock with a disarm canary, then read the
+// status back from the kernel.  Any failure exits RT_CODE_LIBFAIL, loudly -- the code
+// carries the meaning, no diagnostic string.  The prctl numbers are pinned to the
+// guest kernel's uapi (kernel/include/uapi/linux/prctl.h:405-419 of the env tree's
+// built kernel; the env-side probe verifies the same numbers independently and the
+// two must agree): PR_GET_CFI 80, PR_SET_CFI 81, PR_CFI_BRANCH_LANDING_PADS 0,
+// PR_CFI_ENABLE (1<<0), PR_CFI_DISABLE (1<<1), PR_CFI_LOCK (1<<2).  The GCC 16
+// sysroot's <linux/prctl.h> predates these, hence the fallback defines.
+#ifndef PR_GET_CFI
+  #define PR_GET_CFI  80
+#endif
+#ifndef PR_SET_CFI
+  #define PR_SET_CFI  81
+#endif
+#ifndef PR_CFI_BRANCH_LANDING_PADS
+  #define PR_CFI_BRANCH_LANDING_PADS 0
+#endif
+#ifndef PR_CFI_ENABLE
+  #define PR_CFI_ENABLE  (1UL<<0)
+#endif
+#ifndef PR_CFI_DISABLE
+  #define PR_CFI_DISABLE (1UL<<1)
+#endif
+#ifndef PR_CFI_LOCK
+  #define PR_CFI_LOCK    (1UL<<2)
+#endif
+// asm-generic syscall numbers: prctl, exit_group
+#define CSB_SYS_PRCTL      167
+#define CSB_SYS_EXIT_GROUP  94
+
+// Same straddle invariant as the SS blob: a file-scope asm blob with one .init_array
+// pointer entry, so the compiler emits no frame around the enable.  The 16-byte slot
+// receives PR_GET_CFI's status word (arg3 is a user pointer -- measured against the
+// kernel).  A locked status refuses the disarm canary's PR_SET_CFI(..., PR_CFI_DISABLE),
+// so a clear that SUCCEEDS proves the lock failed and is treated as failure.
+asm(
+  ".pushsection .init_array,\"aw\"\n\t"
+  ".align 3\n\t"
+  ".quad cfi_self_arm_entry\n\t"
+  ".popsection\n\t"
+  ".text\n\t"
+  ".globl cfi_self_arm_entry\n\t"
+  ".type cfi_self_arm_entry, @function\n\t"
+  "cfi_self_arm_entry:\n\t"
+  "lpad 0\n\t"
+  // reserve a 16-byte status slot (keeps the ABI's 16-byte stack alignment)
+  "addi sp, sp, -16\n\t"
+  // advertisement check: PR_GET_CFI(BRANCH_LANDING_PADS, &slot); rc<0 => not enabled
+  "li a7, 167\n\t"
+  "li a0, 80\n\t"
+  "li a1, 0\n\t"
+  "mv a2, sp\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // enable + lock: PR_SET_CFI(BRANCH_LANDING_PADS, ENABLE|LOCK)
+  "li a7, 167\n\t"
+  "li a0, 81\n\t"
+  "li a1, 0\n\t"
+  "li a2, 5\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // disarm canary: a clear of the locked enable must be refused (negative return)
+  "li a7, 167\n\t"
+  "li a0, 81\n\t"
+  "li a1, 0\n\t"
+  "li a2, 2\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bgez a0, 1f\n\t"
+  // kernel readback: the status word must show ENABLE|LOCK
+  "li a7, 167\n\t"
+  "li a0, 80\n\t"
+  "li a1, 0\n\t"
+  "mv a2, sp\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  "ld t0, 0(sp)\n\t"
+  "li t1, 5\n\t"
+  "bne t0, t1, 1f\n\t"
+  "addi sp, sp, 16\n\t"
+  "ret\n\t"
+  // fail: exit_group(RT_CODE_LIBFAIL), never returns
+  "1:\n\t"
+  "li a7, 94\n\t"
+  "li a0, 20\n\t"
+  "ecall\n\t"
+  ".size cfi_self_arm_entry, .-cfi_self_arm_entry\n\t"
+);
 #endif
 
 void FORCE_INLINE begin_catch_exception_common() {
@@ -303,6 +406,15 @@ void FORCE_INLINE begin_catch_exception_common() {
     unsigned long ssp;
     asm volatile("ssrdp %0" : "=r"(ssp));
     if(ssp == 0) exit(RT_CODE_LIBFAIL);
+  }
+  #elif defined(__linux__) && defined(__riscv) && defined(CSB_CFI_SELF_ARM_LP)
+  // Arm self-check (the LP analogue of the ssrdp readback): a dead .init_array entry
+  // would leave the whole class measuring nothing silently, so read the landing-pad
+  // status back and fail loud unless it shows the locked enable.
+  {
+    unsigned long out = 0;
+    long rc = syscall(CSB_SYS_PRCTL, PR_GET_CFI, PR_CFI_BRANCH_LANDING_PADS, &out, 0, 0);
+    if(rc < 0 || out != (PR_CFI_ENABLE | PR_CFI_LOCK)) exit(RT_CODE_LIBFAIL);
   }
   #endif
   install_xcpt_handler(SIGSEGV, "begin_catch_nx_exception() fails to catch SIGSEGV!");

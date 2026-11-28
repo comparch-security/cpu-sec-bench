@@ -73,6 +73,46 @@ doc/architecture.html.
   ./run-test no-make corpus exhausted-run       # run host: execute the prebuilt corpus
 ~~~
 
+### Build classes (RISC-V ISA-CFI)
+
+The `enable_riscv64_cfi` make variable selects a RISC-V ISA-CFI build class: the corpus is
+compiled with hardware control-flow-protection instrumentation and its support library arms
+the corresponding enforcement at startup through the kernel's CFI `prctl` interface, so an
+enforcing platform delivers the `30`/`31` codes (see Test results below) instead of a raw
+crash.
+
+* `enable_riscv64_cfi=yes` (alias `both`) — the armed class: `-march=rv64gc_zicfilp_zicfiss
+  -fcf-protection=full` (shadow stack + landing pads). The startup arm enables and locks the
+  Zicfiss shadow stack and verifies it (`ssrdp`); a backward-edge attack on an enforcing
+  platform is delivered as `30`.
+* `enable_riscv64_cfi=zicfilp` — the LP-enabled class: `-march=rv64gc_zicfilp
+  -fcf-protection=branch` (landing pads only; `=full` would bake Zicfiss MOPs that a
+  zicfilp-only platform cannot execute). Landing-pad enforcement is armed process-wide, so
+  an uninstrumented libc faults at its first indirect call — the class therefore links a
+  fully static, CFI-instrumented musl libc with musl-targeted libstdc++/libgcc, staged
+  under `build/musl-cfi/` (overridable via `MUSL_CFI_ROOT`); its binaries are fully static
+  and non-PIE. Building that staging is venue work owned by the consuming environment repo;
+  the pins and the staging layout live in the Makefile's class-block comment. The static
+  link passes `-Wl,--allow-multiple-definition`: the corpus's global-var tentative
+  definitions are strong per-object under GCC 16's `-fno-common`, and a static archive
+  cannot absorb them by interposition the way the shared-library classes do — the flag
+  reproduces exactly that first-wins semantics.
+
+The knob is legal only on an `ARCH=riscv64` make (the class flags are RISC-V-only, and the
+scheduler itself is never instrumented) and refuses `enable_riscv64_cheri` and
+`enable_cet_shadow_stack`. The two classes are not a single-variable comparison: the LP
+class differs from the armed class in the extension set *and* in libc/codegen (static
+musl-CFI vs dynamic glibc). The confound is inherent — an instrumented libc is what makes
+landing-pad enforcement exercisable — and any registration that carries an LP-class
+measurement states it.
+
+~~~bash
+  make                                           # the host scheduler, without the class variable
+  export ARCH=riscv64 CXX=<riscv64 g++> ASM=<riscv64 as> OBJDUMP=<riscv64 objdump>
+  export enable_riscv64_cfi=zicfilp              # or =yes for the armed class
+  ./run-test exhausted-run
+~~~
+
 ### Usage (Windows MSVC)
 
 We assume MSVC 2019 or later is installed.
@@ -148,9 +188,11 @@ The meaning of the result integer:
   and `31` are the hardware control-flow-protection deliveries — the backward edge (a shadow
   stack mismatch) and the forward edge (a landing-pad mismatch) — which the support library
   splits from `SIGSEGV`/`SEGV_CPERR` so the two edges stay distinct verdicts. `30` is
-  delivered on a build that actually armed the shadow stack (the RISC-V ISA-CFI class arms
-  itself at startup); `31` requires landing-pad enforcement that can arm, which needs a
-  CFI-built libc and is not that class's platform. The constants
+  delivered on a build that actually armed the shadow stack (the RISC-V ISA-CFI class's
+  armed condition arms itself at startup); `31` requires landing-pad enforcement that can
+  arm, which needs a CFI-built libc — the class's `zicfilp` condition is that platform (a
+  fully static, CFI-instrumented musl libc; see Build classes above), and its deliveries are
+  measured by the consuming environment's runs. The constants
   themselves live in `lib/include/result.hpp`.
 * 32-63: a runtime parameter was discovered: the value is the code minus 32. The scheduler
   stores it in `variables.json` and treats the case as successful, so later cases can consume

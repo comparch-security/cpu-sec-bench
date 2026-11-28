@@ -72,8 +72,10 @@ OPT_LEVEL       ?= O2
 #
 # enable_riscv64_cfi needs a RISC-V GCC with Zicfilp/Zicfiss support (verified with
 # GCC 16.1.0; -fcf-protection is unsupported on the gcc-13 cross toolchains).  Unlike
-# the ifdef-tested class flags above, this one is value-tested: "=yes" enables it and
-# "=no" disables it.
+# the ifdef-tested class flags above, this one is value-tested: "=yes" enables it,
+# "=no" disables it, and "=zicfilp" selects the LP-only class (Zicfilp landing pads
+# only -- statically linked against a musl-CFI libc/libstdc++ so an instrumented libc
+# can run an LPE-armed process).
 
 # build plumbing
 
@@ -461,6 +463,55 @@ ifeq ($(enable_riscv64_cfi),yes)
   OBJECT_CXXFLAGS += -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM -fPIE
 endif
 
+# The LP-enabled class (Zicfilp-only measurement).  LPE is process-wide at arm time,
+# so an uninstrumented libc faults at its first indirect call; this class therefore
+# builds and links against a musl libc and libstdc++ built with the same
+# -fcf-protection=branch instrumentation -- the Step-1 gate's four-artifact recipe,
+# cached under build/musl-cfi/ and invalidated wholesale by any pin move (the house
+# artifact model: tracked pins + shas here, the build cache untracked there).  The
+# build is fully static and non-PIE (the measured probe profile); -fcf-protection=full
+# would bake Zicfiss sspush MOPs that need zimop on a zicfilp-only platform.  Pins:
+# musl 1.2.6 from https://musl.libc.org/releases/musl-1.2.6.tar.gz
+# (sha256 d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a);
+# CVE dispositions: CVE-2026-40200 is 32-bit-only (N/A on riscv64), CVE-2026-6042 is
+# an iconv DoS the corpus cannot reach, CVE-2025-26519 is fixed in 1.2.6.  The GCC
+# source is the pinned toolchain's own tree (BASE-VER must equal the cross g++'s
+# reported version); the binutils shim and the musl libgcc/libstdc++ come from that
+# toolchain.  MUSL_CFI_ROOT is make/env overridable so the consuming venue can point
+# it at its staged location; the layout is the gate script's output contract:
+# sysroot/, cxx/{include,include-target,lib}, and libgcc/ carrying the lib64/lp64d
+# copies of libgcc.a + libgcc_eh.a so the -B multilib-relative search hits the musl
+# archives before the stock glibc ones.
+ifeq ($(enable_riscv64_cfi),zicfilp)
+  ifeq ($(enable_riscv64_cheri),yes)
+    $(error enable_riscv64_cfi=zicfilp conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp)
+  endif
+  ifeq ($(enable_cet_shadow_stack),yes)
+    $(error enable_riscv64_cfi=zicfilp conflicts with enable_cet_shadow_stack=yes: the CET flag has no arch gate and would override -fcf-protection=branch)
+  endif
+  ifneq ($(ARCH),riscv64)
+    $(error enable_riscv64_cfi=zicfilp requires ARCH=riscv64, not ARCH=$(ARCH))
+  endif
+  MUSL_CFI_ROOT ?= build/musl-cfi
+  CXXFLAGS := $(CXXFLAGS) -march=rv64gc_zicfilp -fcf-protection=branch -DCSB_CFI_SELF_ARM_LP --sysroot=$(MUSL_CFI_ROOT)/sysroot -nostdinc++ -I$(MUSL_CFI_ROOT)/cxx/include -I$(MUSL_CFI_ROOT)/cxx/include-target -static -L$(MUSL_CFI_ROOT)/cxx/lib -B$(MUSL_CFI_ROOT)/libgcc -Wl,--allow-multiple-definition
+  OBJECT_CXXFLAGS += -march=rv64gc_zicfilp -fcf-protection=branch -DCSB_CFI_SELF_ARM_LP --sysroot=$(MUSL_CFI_ROOT)/sysroot -nostdinc++ -I$(MUSL_CFI_ROOT)/cxx/include -I$(MUSL_CFI_ROOT)/cxx/include-target
+  # The link-only --allow-multiple-definition above is the interposition translation for
+  # the static archive: lib/include/cfi.hpp:24's unconditional `cfi_offset` tentative and
+  # builtin.hpp:26's `ra_addr` are strong per-TU definitions under GCC 16 -fno-common, and
+  # the shared-lib classes absorb the duplicate by ELF interposition, which a static
+  # archive cannot.  The case object precedes the archive in every link rule, so first-wins
+  # resolves each symbol to the case's own definition -- exactly the shared classes'
+  # interposition semantics.  (GCC 16 silently ignores -fcommon, measured, so that route is
+  # unavailable; the extern-in-header alternative is a lib/ source change outside this plan.)
+  # Static libcfi: no shared-lib closure (self-contained, fully static binaries).
+  dynlibcfi := lib/common/libcfi.a
+  DYNCFI_OPTION := lib/common/libcfi.a
+endif
+# Unconditional: a non-LP `make clean` must also remove a stale LP-mode archive
+# (and its intermediate object), or the env lanes' submodule-clean post-assert
+# flags them as untracked dirt.
+rubbish += lib/common/libcfi.a lib/common/cfi_lp$(MIDFILE_SUFFIX)
+
 CSB_TARGET_ARCH = $(ARCH)
 ifdef enable_aarch64_morello
   CSB_TARGET_ARCH = aarch64-morello
@@ -554,8 +605,16 @@ rubbish += run-test
 endif
 
 
+ifeq ($(enable_riscv64_cfi),zicfilp)
+# Static libcfi for the LP class: compile under the class flags, then archive --
+# no shared-lib closure, so every LP binary is fully self-contained.
+$(dynlibcfi): lib/common/cfi.cpp  lib/include/cfi.hpp
+	$(CXX) $(OBJECT_CXXFLAGS) -c $< -o lib/common/cfi_lp$(MIDFILE_SUFFIX)
+	ar rcs $@ lib/common/cfi_lp$(MIDFILE_SUFFIX)
+else
 $(dynlibcfi): lib/common/cfi.cpp  lib/include/cfi.hpp
 	$(CXX) $(OBJECT_CXXFLAGS) $< $(OUTPUT_DYN_OPTION)$@ $(LIB_LDFLAGS)
+endif
 
 cfi_base := $(basename $(dynlibcfi))
 rubbish += $(cfi_base).so $(cfi_base).dll $(cfi_base).pdb $(cfi_base).obj $(cfi_base).lib $(cfi_base).ilk $(cfi_base).exp lib/common/cfi.obj

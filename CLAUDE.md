@@ -82,6 +82,11 @@ make
 make enable_stack_protection=yes
 make disable_aslr_protection=yes enable_control_flow_protection=yes
 
+# RISC-V ISA-CFI build classes — require ARCH=riscv64; =zicfilp additionally
+# requires the musl-CFI staging at MUSL_CFI_ROOT (see README "Build classes").
+make ARCH=riscv64 enable_riscv64_cfi=yes      # armed (shadow stack + landing pads)
+make ARCH=riscv64 enable_riscv64_cfi=zicfilp  # LP-enabled (static musl-CFI)
+
 # Bring up a port whose independent-assembly object is not ready yet. Covers the
 # case builds the scheduler launches itself; a scheduler-driven run needs it in
 # the environment instead — see doc/porting.html.

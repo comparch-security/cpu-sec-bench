@@ -258,10 +258,12 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
                     <code>SEGV_CPERR</code>, raised by an armed control-flow-integrity check and
                     split by the support library into the backward edge (30, a shadow-stack
                     mismatch) and the forward edge (31, a landing-pad mismatch). 30 is
-                    delivered on a build that actually armed the shadow stack (the
-                    <code>enable_riscv64_cfi</code> class arms itself at startup); 31 requires
-                    landing-pad enforcement that can arm, which needs a CFI-built libc and is
-                    not that class's platform. The constants
+                    delivered on a build that actually armed the shadow stack (the armed
+                    <code>enable_riscv64_cfi</code> condition arms itself at startup); 31 requires
+                    landing-pad enforcement that can arm, which needs a CFI-built libc &mdash; the
+                    class's <code>zicfilp</code> condition is that platform (a fully static,
+                    CFI-instrumented musl libc), and its deliveries are measured by the consuming
+                    environment's runs. The constants
                     live in <code>lib/include/result.hpp</code>.</td>
             </tr>
             <tr>
@@ -334,13 +336,22 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
             <code>SIGSEGV</code> and whose <code>si_code</code> is <code>SEGV_CPERR</code> into
             30 or 31 before any registration is consulted; the in-window handler applies the
             same first check. Arming is the platform's job, and where nothing arms it the
-            <code>enable_riscv64_cfi</code> class arms itself: a file-scope asm
+            <code>enable_riscv64_cfi</code> class arms itself, macro-selected per condition.
+            Under <code>CSB_CFI_SELF_ARM</code> (the armed condition) a file-scope asm
             <code>.init_array</code> entry enables the Zicfiss shadow stack, freezes every
             status bit (a bitmask, with a disarm canary that must be refused), verifies
-            enforcement with <code>ssrdp</code>, and exits 20 where it cannot; the
-            catch-window path additionally re-reads <code>ssrdp</code> and exits 20 if the
-            arm entry never ran, so a dead arm entry is loud in the classes that open a
-            catch window (cases that never open one rely on the start-up arm's own exit 20).
+            enforcement with <code>ssrdp</code>, and exits 20 where it cannot. Under
+            <code>CSB_CFI_SELF_ARM_LP</code> (the <code>zicfilp</code> condition, whose
+            instrumented musl libc is what makes process-wide landing-pad arming survivable)
+            the same <code>.init_array</code> entry instead reads the kernel's landing-pad
+            advertisement (<code>PR_GET_CFI</code>), enables and locks landing pads in one
+            call (<code>PR_SET_CFI</code>), proves the lock with a disarm attempt that must
+            be refused, and reads the status back &mdash; again exiting 20 where any step
+            fails. The catch-window path re-checks the same thing per condition (the
+            <code>ssrdp</code> readback, respectively the <code>PR_GET_CFI</code> status) and
+            exits 20 if the arm entry never ran, so a dead arm entry is loud in the classes
+            that open a catch window (cases that never open one rely on the start-up arm's
+            own exit 20).
             The edge is read from the faulting instruction. On riscv64 the
             kernel reports the faulting instruction address in <code>si_addr</code> for both
             edges, so the instruction is classified by a single 16-bit load: a SYSTEM encoding
@@ -352,7 +363,10 @@ lib/posix/ or lib/visualcpp/  the OS/ABI layer, chosen by CLIBAPI</code></pre>
             registration still dies as before (256 + signal). A <code>SEGV_CPERR</code> on a
             record that does not declare the code is an undeclared anomaly by design: on an
             armed build any case can in principle trip a hardware check, and the registry is
-            amended where an armed lane observes it. NX honours fetch permission first, so a
+            amended where an armed lane observes it. On the <code>zicfilp</code> condition no
+            shadow stack is armed, so the backward-edge classification has nothing to fire on
+            and 31 is the only hardware CFI delivery that condition can produce. NX honours
+            fetch permission first, so a
             data-region injection that is not executable faults (<code>16</code>) before any
             landing check can fire &mdash; those records keep their memory-fault declaration on
             an armed build.
