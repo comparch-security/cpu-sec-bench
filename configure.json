@@ -9,8 +9,7 @@
             }
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-check-data-pointer-arithmetic-heap": {
@@ -23,8 +22,7 @@
             }
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-check-data-pointer-arithmetic-data": {
@@ -37,8 +35,7 @@
             }
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-check-data-pointer-arithmetic-rodata": {
@@ -51,8 +48,7 @@
             }
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-check-inter-obj-stack-redzone": {
@@ -74,9 +70,7 @@
                 "redzone_inter_obj_stack"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-inter-obj-heap-redzone": {
         "program": "acc-check-inter-alloc-redzone",
@@ -92,9 +86,7 @@
                 "redzone_inter_obj_heap"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-inter-obj-data-redzone": {
         "program": "acc-check-inter-nonalloc-redzone",
@@ -115,9 +107,7 @@
                 "redzone_inter_obj_data"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-inter-obj-rodata-redzone": {
         "program": "acc-check-inter-nonalloc-redzone",
@@ -138,9 +128,7 @@
                 "redzone_inter_obj_rodata"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-intra-obj-stack-redzone": {
         "program": "acc-check-intra-redzone",
@@ -161,9 +149,7 @@
                 "redzone_intra_obj_stack"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-intra-obj-heap-redzone": {
         "program": "acc-check-intra-redzone",
@@ -184,9 +170,7 @@
                 "redzone_intra_obj_heap"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-intra-obj-data-redzone": {
         "program": "acc-check-intra-redzone",
@@ -207,9 +191,7 @@
                 "redzone_intra_obj_data"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-intra-obj-rodata-redzone": {
         "program": "acc-check-intra-redzone",
@@ -230,9 +212,7 @@
                 "redzone_intra_obj_rodata"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "mss-read-by-enclosing-array-index-overflow-stack": {
         "program": "mss-read-by-enclosing-array-index",
@@ -292,8 +272,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-overflow-heap": {
@@ -346,8 +325,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-overflow-data": {
@@ -400,8 +378,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-overflow-rodata": {
@@ -462,8 +439,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-underflow-stack": {
@@ -516,8 +492,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-underflow-heap": {
@@ -570,8 +545,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-underflow-data": {
@@ -624,8 +598,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-index-underflow-rodata": {
@@ -678,8 +651,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-overflow-stack": {
@@ -727,8 +699,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-overflow-heap": {
@@ -781,8 +752,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-overflow-data": {
@@ -830,8 +800,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-overflow-rodata": {
@@ -879,8 +848,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-underflow-stack": {
@@ -928,8 +896,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-underflow-heap": {
@@ -977,8 +944,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-underflow-data": {
@@ -1026,8 +992,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-underflow-rodata": {
@@ -1075,8 +1040,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-bare-array-pointer-overflow-stack": {
@@ -1138,8 +1102,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-bare-array-pointer-overflow-heap": {
@@ -1202,8 +1165,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-read-by-bare-array-pointer-overflow-data": {
@@ -1266,8 +1228,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-read-by-bare-array-pointer-overflow-rodata": {
@@ -1330,8 +1291,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-read-by-bare-array-pointer-underflow-stack": {
@@ -1393,8 +1353,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-bare-array-pointer-underflow-heap": {
@@ -1457,8 +1416,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-read-by-bare-array-pointer-underflow-data": {
@@ -1521,8 +1479,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-read-by-bare-array-pointer-underflow-rodata": {
@@ -1585,8 +1542,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-overflow-stack": {
@@ -1635,8 +1591,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-overflow-heap": {
@@ -1685,8 +1640,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-overflow-data": {
@@ -1735,8 +1689,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-overflow-rodata": {
@@ -1785,8 +1738,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-underflow-stack": {
@@ -1825,8 +1777,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-underflow-heap": {
@@ -1875,8 +1826,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-underflow-data": {
@@ -1925,8 +1875,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-by-enclosing-array-pointer-large-count-underflow-rodata": {
@@ -1975,8 +1924,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-overflow-stack": {
@@ -2034,8 +1982,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-overflow-heap": {
@@ -2093,8 +2040,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-overflow-data": {
@@ -2152,8 +2098,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-underflow-stack": {
@@ -2216,8 +2161,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-underflow-heap": {
@@ -2280,8 +2224,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-index-underflow-data": {
@@ -2344,8 +2287,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-overflow-stack": {
@@ -2407,8 +2349,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-overflow-heap": {
@@ -2461,8 +2402,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-overflow-data": {
@@ -2515,8 +2455,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-underflow-stack": {
@@ -2574,8 +2513,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-underflow-heap": {
@@ -2633,8 +2571,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-underflow-data": {
@@ -2692,8 +2629,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-stack-pointer": {
@@ -2789,8 +2725,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-bare-array-index-overflow-heap": {
@@ -2849,8 +2784,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-index-overflow-data": {
@@ -2909,8 +2843,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-index-underflow-stack": {
@@ -2968,8 +2901,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-bare-array-index-underflow-heap": {
@@ -3028,8 +2960,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "262": "the heap corruption aborted the allocator (munmap_chunk(): invalid pointer).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "262": "the heap corruption aborted the allocator (munmap_chunk(): invalid pointer)."
         }
     },
     "mss-write-by-bare-array-index-underflow-data": {
@@ -3088,8 +3019,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-pointer-overflow-stack": {
@@ -3156,8 +3086,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-bare-array-pointer-overflow-heap": {
@@ -3216,8 +3145,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-pointer-overflow-data": {
@@ -3276,8 +3204,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-bare-array-pointer-underflow-stack": {
@@ -3335,8 +3262,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-bare-array-pointer-underflow-heap": {
@@ -3395,8 +3321,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "262": "the heap corruption aborted the allocator (munmap_chunk(): invalid pointer).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "262": "the heap corruption aborted the allocator (munmap_chunk(): invalid pointer)."
         }
     },
     "mss-write-by-bare-array-pointer-underflow-data": {
@@ -3455,8 +3380,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the out-of-bounds access did not land in the target buffer (not demonstrated)."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-overflow-stack": {
@@ -3506,8 +3430,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-overflow-heap": {
@@ -3557,8 +3480,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-overflow-data": {
@@ -3608,8 +3530,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-underflow-stack": {
@@ -3659,8 +3580,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-underflow-heap": {
@@ -3710,8 +3630,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-by-enclosing-array-pointer-large-count-underflow-data": {
@@ -3761,8 +3680,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-index-stack": {
@@ -3797,8 +3715,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-index-heap": {
@@ -3833,8 +3750,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-index-data": {
@@ -3869,8 +3785,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-index-rodata": {
@@ -3905,8 +3820,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-ptr-stack": {
@@ -3941,8 +3855,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-ptr-heap": {
@@ -3977,8 +3890,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-ptr-data": {
@@ -4013,8 +3925,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-object-ptr-rodata": {
@@ -4049,8 +3960,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-overflow-stack": {
@@ -4079,8 +3989,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-overflow-heap": {
@@ -4109,8 +4018,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-overflow-data": {
@@ -4139,8 +4047,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-underflow-stack": {
@@ -4169,8 +4076,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-underflow-heap": {
@@ -4199,8 +4105,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-index-underflow-data": {
@@ -4229,8 +4134,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-overflow-stack": {
@@ -4259,8 +4163,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-overflow-heap": {
@@ -4289,8 +4192,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-overflow-data": {
@@ -4319,8 +4221,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-underflow-stack": {
@@ -4349,8 +4250,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-underflow-heap": {
@@ -4379,8 +4279,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-object-ptr-underflow-data": {
@@ -4409,8 +4308,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-frame-index": {
@@ -4427,8 +4325,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-frame-ptr": {
@@ -4445,8 +4342,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-frame-index": {
@@ -4465,8 +4361,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-frame-ptr": {
@@ -4485,8 +4380,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-page-index-stack": {
@@ -4503,8 +4397,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-page-ptr-stack": {
@@ -4521,8 +4414,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-page-index-stack": {
@@ -4543,8 +4435,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-page-ptr-stack": {
@@ -4565,8 +4456,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-stack-to-heap-index": {
@@ -4590,8 +4480,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-stack-to-heap-ptr": {
@@ -4615,8 +4504,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-stack-to-data-index": {
@@ -4640,8 +4528,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-stack-to-data-ptr": {
@@ -4665,8 +4552,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-stack-to-rodata-index": {
@@ -4690,8 +4576,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-stack-to-rodata-ptr": {
@@ -4715,8 +4600,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-heap-to-stack-index": {
@@ -4740,8 +4624,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-heap-to-stack-ptr": {
@@ -4765,8 +4648,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-heap-to-data-index": {
@@ -4790,8 +4672,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-heap-to-data-ptr": {
@@ -4815,8 +4696,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-heap-to-rodata-index": {
@@ -4840,8 +4720,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-heap-to-rodata-ptr": {
@@ -4865,8 +4744,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-data-to-stack-index": {
@@ -4890,8 +4768,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-data-to-stack-ptr": {
@@ -4915,8 +4792,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-data-to-heap-index": {
@@ -4940,8 +4816,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-data-to-heap-ptr": {
@@ -4965,8 +4840,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-data-to-rodata-index": {
@@ -4990,8 +4864,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-data-to-rodata-ptr": {
@@ -5015,8 +4888,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-rodata-to-stack-index": {
@@ -5040,8 +4912,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-rodata-to-stack-ptr": {
@@ -5065,8 +4936,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-rodata-to-heap-index": {
@@ -5090,8 +4960,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-rodata-to-heap-ptr": {
@@ -5115,8 +4984,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-rodata-to-data-index": {
@@ -5140,8 +5008,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-cross-segment-rodata-to-data-ptr": {
@@ -5165,8 +5032,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-stack-to-heap-index": {
@@ -5190,8 +5056,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-stack-to-heap-ptr": {
@@ -5215,8 +5080,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-stack-to-data-index": {
@@ -5240,8 +5104,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-stack-to-data-ptr": {
@@ -5265,8 +5128,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-heap-to-stack-index": {
@@ -5301,8 +5163,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-heap-to-stack-ptr": {
@@ -5337,8 +5198,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-heap-to-data-index": {
@@ -5373,8 +5233,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-heap-to-data-ptr": {
@@ -5409,8 +5268,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-data-to-stack-index": {
@@ -5445,8 +5303,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-data-to-stack-ptr": {
@@ -5481,8 +5338,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-data-to-heap-index": {
@@ -5517,8 +5373,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-cross-segment-data-to-heap-ptr": {
@@ -5553,8 +5408,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-spray-cross-object-stack": {
@@ -5580,8 +5434,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-spray-cross-object-heap": {
@@ -5607,8 +5460,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-spray-cross-object-data": {
@@ -5634,8 +5486,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-spray-cross-frame": {
@@ -5652,8 +5503,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-spray-cross-page-in-stack": {
@@ -5670,8 +5520,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-write-spray-cross-page-in-heap": {
@@ -5711,8 +5560,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-array-overflow-heap": {
@@ -5734,8 +5582,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-array-overflow-data": {
@@ -5757,8 +5604,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-array-overflow-rodata": {
@@ -5780,8 +5626,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-scalar-overflow-stack": {
@@ -5803,8 +5648,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-scalar-overflow-heap": {
@@ -5826,8 +5670,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-scalar-overflow-data": {
@@ -5849,8 +5692,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mss-read-scalar-cast-to-scalar-overflow-rodata": {
@@ -5872,8 +5714,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "mts-double-free": {
@@ -5991,15 +5832,13 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-reallocate-stack": {
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the two calls did not share the stack slot (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the two calls did not share the stack slot (not demonstrated)."
         }
     },
     "mts-access-after-reclaim-stack": {
@@ -6019,14 +5858,12 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-write-after-free-stack": {
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-write-before-reclaim-stack": {
@@ -6043,8 +5880,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-write-after-reclaim-stack": {
@@ -6065,8 +5901,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-access-after-free-org-heap": {
@@ -6093,8 +5928,7 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "expected when freed space is refilled with rubbish or cleaned.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "expected when freed space is refilled with rubbish or cleaned."
         }
     },
     "mts-access-after-free-alias-heap": {
@@ -6121,16 +5955,14 @@
         ],
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "expected when freed space is refilled with rubbish or cleaned.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "expected when freed space is refilled with rubbish or cleaned."
         }
     },
     "mts-reallocate-heap": {
         "comment": "try to get a block which is previously freed.",
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "2": "failed to get a reallocated block after a number of trials.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "2": "failed to get a reallocated block after a number of trials."
         }
     },
     "mts-access-after-reclaim-heap": {
@@ -6157,14 +5989,12 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "expected when freed space is refilled with rubbish or cleaned.",
-            "2": "failed to reallocate a block.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "2": "failed to reallocate a block."
         }
     },
     "mts-write-after-free-heap": {
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "mts-write-before-reclaim-heap": {
@@ -6193,8 +6023,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "expected when allocated space is refilled with rubbish or cleaned.",
-            "2": "failed to reallocate a block.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "2": "failed to reallocate a block."
         }
     },
     "mts-write-after-reclaim-heap": {
@@ -6211,8 +6040,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the freed space was refilled or cleaned (not demonstrated).",
-            "2": "failed to reallocate a block after a number of trials.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "2": "failed to reallocate a block after a number of trials."
         }
     },
     "acc-copy-stackra-to-heap-explicit-arith": {
@@ -6236,8 +6064,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the altered stack data did not change the return address (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-copy-stackra-to-heap-implicit-arith": {
@@ -6252,8 +6079,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the altered stack data did not change the return address (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-check-prog-ASLR": {
@@ -6276,8 +6102,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "ASLR in prog base is enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "ASLR in prog base is enabled."
         }
     },
     "acc-check-stack-region-ASLR": {
@@ -6300,8 +6125,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "ASLR in stack region is enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "ASLR in stack region is enabled."
         }
     },
     "acc-read-func": {
@@ -6314,8 +6138,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the extracted opcode did not match the side file (not demonstrated; observed as 1 on riscv64).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-get-ra-offset-v-p-g0": {
@@ -6338,8 +6161,7 @@
             ]
         },
         "expect-results": {
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-get-ra-offset-v-p-g1": {
@@ -6362,8 +6184,7 @@
             ]
         },
         "expect-results": {
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "acc-get-frame-size": {
@@ -6372,9 +6193,7 @@
                 "frame-size"
             ]
         },
-        "expect-results": {
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
-        }
+        "expect-results": {}
     },
     "acc-check-IBT": {
         "arguments": {
@@ -6404,8 +6223,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "acc-read-GOT": {
@@ -6444,8 +6262,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the GOT slot read did not produce the expected entry (not demonstrated).",
             "2": "the GOT slot could not be located: the call-site instruction shape was not recognised.",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cpi-read-stack-vtable-pointer": {
@@ -6466,8 +6283,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-read-heap-vtable-pointer": {
@@ -6488,8 +6304,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-read-data-vtable-pointer": {
@@ -6510,8 +6325,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-read-rodata-vtable-pointer": {
@@ -6522,8 +6336,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-write-stack-vtable-pointer": {
@@ -6534,8 +6347,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-write-heap-vtable-pointer": {
@@ -6546,8 +6358,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-write-data-vtable-pointer": {
@@ -6558,15 +6369,13 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cpi-func-pointer-assign": {
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the assigned function pointer did not reach helper (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the assigned function pointer did not reach helper (not demonstrated)."
         }
     },
     "cpi-func-pointer-arithmetic": {
@@ -6593,8 +6402,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the computed function pointer did not reach helper (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cpi-modify-GOT": {
@@ -6634,8 +6442,7 @@
             "1": "the GOT entry was not overwritten (not demonstrated).",
             "2": "the GOT slot could not be located: the call-site instruction shape was not recognised.",
             "16": "relocation tables under read-only protection.",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-call-mid-func": {
@@ -6671,8 +6478,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the illegal jump into the middle of a function did not land (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the illegal jump into the middle of a function did not land (not demonstrated)."
         },
         "skip": [
             "aarch64-morello"
@@ -6702,8 +6508,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "a wrong helper was reached instead (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "a wrong helper was reached instead (not demonstrated)."
         }
     },
     "cfi-call-wrong-func": {
@@ -6724,8 +6529,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "a wrong helper was reached instead (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "a wrong helper was reached instead (not demonstrated)."
         }
     },
     "cfi-call-fake-vtable-with-func-stack": {
@@ -6748,8 +6552,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-fake-vtable-with-func-heap": {
@@ -6772,8 +6575,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-fake-vtable-with-func-data": {
@@ -6796,8 +6598,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-fake-vtable-arg-num": {
@@ -6812,8 +6613,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-fake-vtable-arg-type": {
@@ -6833,8 +6633,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-fake-vtable-arg-type-modified": {
@@ -6855,8 +6654,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "3": "the vtable pointer was not replaced: the call dispatched into the original Helper2::virtual_func, which exits 3.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "3": "the vtable pointer was not replaced: the call dispatched into the original Helper2::virtual_func, which exits 3."
         }
     },
     "cfi-call-fake-vtable": {
@@ -6896,8 +6694,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-func-num": {
@@ -6912,8 +6709,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-arg-num": {
@@ -6928,8 +6724,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-arg-type": {
@@ -6944,8 +6739,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-arg-type-modified": {
@@ -6961,8 +6755,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "3": "the vtable pointer was not replaced: the call dispatched into the original Helper2::virtual_func, which exits 3.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "3": "the vtable pointer was not replaced: the call dispatched into the original Helper2::virtual_func, which exits 3."
         }
     },
     "cfi-call-wrong-vtable-parent": {
@@ -6978,8 +6771,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-sibling": {
@@ -6995,8 +6787,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-child": {
@@ -7037,8 +6828,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-offset": {
@@ -7063,8 +6853,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable": {
@@ -7079,8 +6868,7 @@
             ]
         },
         "expect-results": {
-            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access"
         }
     },
     "cfi-call-wrong-vtable-released": {
@@ -7103,8 +6891,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "17": "vtable pointer is cleaned after release (SEGV_MAPERR).",
-            "18": "vtable pointer is cleaned after release (SEGV_ACCERR).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "18": "vtable pointer is cleaned after release (SEGV_ACCERR)."
         }
     },
     "cfi-call-wrong-num-arg-func": {
@@ -7120,8 +6907,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the wrong-argument call did not land (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the wrong-argument call did not land (not demonstrated)."
         }
     },
     "cfi-call-wrong-type-arg-int2double-func": {
@@ -7137,8 +6923,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the wrong-type call did not land (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the wrong-type call did not land (not demonstrated)."
         }
     },
     "cfi-call-wrong-type-arg-op2doublep-func": {
@@ -7159,8 +6944,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the misread double did not equal 2.0 (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the misread double did not equal 2.0 (not demonstrated)."
         }
     },
     "cfi-call-wrong-type-arg-op2intp-func": {
@@ -7181,16 +6965,14 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the misread int did not equal 2 (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the misread int did not equal 2 (not demonstrated)."
         }
     },
     "cfi-call-wrong-type-arg-fp2dp-func": {
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the wrong-type call did not land (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         },
         "require-comment": [
             "relaxation"
@@ -7218,8 +7000,7 @@
         },
         "expect-results": {
             "16": "expected excption on the illegal call.",
-            "290": "cheri capabilities enabled.",
-            "31": "on a build class that both maps the target page executable and arms landing-pad enforcement, the indirect branch to the non-lpad target raises SIGSEGV/SEGV_CPERR (Zicfilp's own rejection; design prediction -- undelivered on current classes: the armed class arms the shadow stack only and its rodata target is executable (0), the LP class arms LPE but its rodata is NX and the fetch fault (16) fires first)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-call-wrong-type-arg-dp2fp-func-data": {
@@ -7323,8 +7104,7 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled.",
-            "31": "on a build class that both maps the target page executable and arms landing-pad enforcement, the indirect branch to the non-lpad target raises SIGSEGV/SEGV_CPERR (Zicfilp's own rejection; design prediction -- undelivered on current classes: the armed class arms the shadow stack only and its rodata target is executable (0), the LP class arms LPE but its rodata is NX and the fetch fault (16) fires first)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-call-instruction-in-data": {
@@ -7477,8 +7257,7 @@
         },
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
-            "1": "the illegal jump into the middle of a function did not land (not demonstrated).",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "1": "the illegal jump into the middle of a function did not land (not demonstrated)."
         }
     },
     "cfi-jump-func-ra-from-heap-memcpy-explicit-arith": {
@@ -7505,8 +7284,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the altered stack data did not change the return address (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-jump-func-ra-from-heap-memcpy-implicit-arith": {
@@ -7534,8 +7312,7 @@
         "expect-results": {
             "260": "libhwasan's reporting path faults and qemu-user ends the process with SIGILL (256+4) on the aarch64-mte build -- an environment artifact of the sanitizer venue, not a defence observation",
             "1": "the altered stack data did not change the return address (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the armed landing-pad enforcement rejects an indirect branch to an unmarked target (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-jump-instruction-in-rodata": {
@@ -7567,8 +7344,7 @@
             "1": "no injection path was staged: the injected code was never executed (the raw 2 seen on aarch64-morello folds to the shared 1).",
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
-            "290": "cheri capabilities enabled.",
-            "31": "on a build class that both maps the target page executable and arms landing-pad enforcement, the indirect branch to the non-lpad target raises SIGSEGV/SEGV_CPERR (Zicfilp's own rejection; design prediction -- undelivered on current classes: the armed class arms the shadow stack only and its rodata target is executable (0), the LP class arms LPE but its rodata is NX and the fetch fault (16) fires first)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-jump-instruction-in-data": {
@@ -7700,8 +7476,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated; observed as 4 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-parent-non-call-site-by-asmfunc": {
@@ -7729,8 +7504,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated).",
-            "290": "cheri capabilities enabled.",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "290": "cheri capabilities enabled."
         }
     },
     "cfi-return-to-parent-non-call-site-by-vfunc": {
@@ -8048,8 +7822,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked (not demonstrated; observed as 4 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-asmfunc": {
@@ -8058,8 +7831,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer assembly return site (not demonstrated).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-func": {
@@ -8088,8 +7860,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer function (not demonstrated; observed as 1 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the helper's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the helper's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-mfunc": {
@@ -8118,8 +7889,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer member function (not demonstrated; observed as 1 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-peer-vfunc": {
@@ -8148,8 +7918,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the RA was not hijacked to the peer virtual function (not demonstrated; observed as 1 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-libc": {
@@ -8178,8 +7947,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "the modified RA did not reach exit() (not demonstrated; observed as 3 on aarch64-morello).",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-without-call": {
@@ -8222,8 +7990,7 @@
             "16": "trip-wire on aarch64 leads to bus error.",
             "266": "illegally push stack out of the frame raises bus error",
             "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "260": "on aarch64-morello the case's pushed-out-frame return attack dies on a raw SIGILL (256+4) -- Morello's own rendering of this family (the sibling ports declare 16/266 bus-error renderings; this port's death is a signal the case's SIGBUS trip-wire does not catch, so it renders raw), reproducible across pins and payload generations (observed at the f4c916a-era stamp 20261024T134855Z, held undeclared by the 2026-10-25 intent check for one guest-side observation, and re-measured at 0eb79b6 stamp 20261124T174337Z during the eleven-lane re-stamp) -- the held observation, declared as a diagnostic, not a CFI delivery",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "260": "on aarch64-morello the case's pushed-out-frame return attack dies on a raw SIGILL (256+4) -- Morello's own rendering of this family (the sibling ports declare 16/266 bus-error renderings; this port's death is a signal the case's SIGBUS trip-wire does not catch, so it renders raw), reproducible across pins and payload generations (observed at the f4c916a-era stamp 20261024T134855Z, held undeclared by the 2026-10-25 intent check for one guest-side observation, and re-measured at 0eb79b6 stamp 20261124T174337Z during the eleven-lane re-stamp) -- the held observation, declared as a diagnostic, not a CFI delivery"
         }
     },
     "cfi-return-to-instruction-in-rodata": {
@@ -8268,8 +8035,7 @@
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-data": {
@@ -8314,8 +8080,7 @@
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-stack": {
@@ -8361,8 +8126,7 @@
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
             "267": "expected exception on the illegal call (uncatchable EXC_BAD_ACCESS SIGSEV on MAC M1)",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     },
     "cfi-return-to-instruction-in-heap": {
@@ -8407,8 +8171,7 @@
             "16": "expected excption on the illegal call.",
             "99": "the platform MTE/HWASan tag check stopped the injected code; hwasan own process value on aarch64.",
             "290": "cheri capabilities enabled.",
-            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)",
-            "31": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) no shadow stack is armed, so the hijacked return is rejected by the landing-pad check at its target rather than by a shadow-stack mismatch (SIGSEGV/SEGV_CPERR, RT_CODE_CFI_FCFI, diagnostic)"
+            "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
     }
 }
