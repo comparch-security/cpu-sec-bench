@@ -81,10 +81,21 @@ the corresponding enforcement at startup through the kernel's CFI `prctl` interf
 enforcing platform delivers the `30`/`31` codes (see Test results below) instead of a raw
 crash.
 
-* `enable_riscv64_cfi=yes` (alias `both`) — the armed class: `-march=rv64gc_zicfilp_zicfiss
-  -fcf-protection=full` (shadow stack + landing pads). The startup arm enables and locks the
-  Zicfiss shadow stack and verifies it (`ssrdp`); a backward-edge attack on an enforcing
-  platform is delivered as `30`.
+* `enable_riscv64_cfi=zicfiss` — the shadow-stack class: `-march=rv64gc_zicfilp_zicfiss
+  -fcf-protection=full -fPIE -pie` over the stock dynamic glibc/libstdc++ toolchain. The
+  startup arm enables and locks the Zicfiss shadow stack and verifies it (`ssrdp`); a
+  backward-edge attack on an enforcing platform is delivered as `30`. No landing-pad
+  enforcement is armed and no landing-pad arming code is linked — the forward edge is not
+  this class's measurement.
+* `enable_riscv64_cfi=both` (alias `yes`) — the armed both-extension class:
+  `-march=rv64gc_zicfilp_zicfiss -fcf-protection=full` (both MOP sets; legal because the
+  class's platform advertises `zicfiss`, hence `zimop`) over the same musl-CFI static
+  staging as the LP class — an instrumented libc is what makes process-wide landing-pad
+  enforcement survivable, so the armed class links it too. The composed startup arm
+  enables and locks the Zicfiss shadow stack (verified with `ssrdp`), then enables and
+  locks landing pads through the kernel's `PR_SET_CFI` interface; each chain proves its
+  lock with a disarm canary, and the `.init_array` entry fails loud (exit `20`) if any
+  step fails or the platform does not advertise both extensions.
 * `enable_riscv64_cfi=zicfilp` — the LP-enabled class: `-march=rv64gc_zicfilp
   -fcf-protection=branch` (landing pads only; `=full` would bake Zicfiss MOPs that a
   zicfilp-only platform cannot execute). Landing-pad enforcement is armed process-wide, so
@@ -100,16 +111,17 @@ crash.
 
 The knob is legal only on an `ARCH=riscv64` make (the class flags are RISC-V-only, and the
 scheduler itself is never instrumented) and refuses `enable_riscv64_cheri` and
-`enable_cet_shadow_stack`. The two classes are not a single-variable comparison: the LP
-class differs from the armed class in the extension set *and* in libc/codegen (static
-musl-CFI vs dynamic glibc). The confound is inherent — an instrumented libc is what makes
-landing-pad enforcement exercisable — and any registration that carries an LP-class
-measurement states it.
+`enable_cet_shadow_stack`. The classes are not all single-variable comparisons of each
+other: the shadow-stack class is the only dynamic-glibc class, and the two musl-backed
+classes share one staging but differ in the extension set and the MOP codegen (`=full`
+bakes both MOP sets, `=branch` avoids Zicfiss MOPs). The confound is inherent — an
+instrumented libc is what makes landing-pad enforcement exercisable — and any registration
+that carries a class measurement states which libc/codegen it used.
 
 ~~~bash
   make                                           # the host scheduler, without the class variable
   export ARCH=riscv64 CXX=<riscv64 g++> ASM=<riscv64 as> OBJDUMP=<riscv64 objdump>
-  export enable_riscv64_cfi=zicfilp              # or =yes for the armed class
+  export enable_riscv64_cfi=zicfilp              # or =zicfiss / =both for the other classes
   ./run-test exhausted-run
 ~~~
 
@@ -188,10 +200,11 @@ The meaning of the result integer:
   and `31` are the hardware control-flow-protection deliveries — the backward edge (a shadow
   stack mismatch) and the forward edge (a landing-pad mismatch) — which the support library
   splits from `SIGSEGV`/`SEGV_CPERR` so the two edges stay distinct verdicts. `30` is
-  delivered on a build that actually armed the shadow stack (the RISC-V ISA-CFI class's
-  armed condition arms itself at startup); `31` requires landing-pad enforcement that can
-  arm, which needs a CFI-built libc — the class's `zicfilp` condition is that platform (a
-  fully static, CFI-instrumented musl libc; see Build classes above), and its deliveries are
+  delivered on a build that actually armed the shadow stack (the knob's `=zicfiss` and
+  `=both` classes arm themselves at startup); `31` requires landing-pad enforcement that can
+  arm, which needs a CFI-built libc — the knob's two musl-backed classes (`=zicfilp` and
+  `=both`) are those platforms (a fully static, CFI-instrumented musl libc; see Build
+  classes above), and their deliveries are
   measured by the consuming environment's runs. The constants
   themselves live in `lib/include/result.hpp`.
 * 32-63: a runtime parameter was discovered: the value is the code minus 32. The scheduler

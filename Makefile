@@ -72,10 +72,13 @@ OPT_LEVEL       ?= O2
 #
 # enable_riscv64_cfi needs a RISC-V GCC with Zicfilp/Zicfiss support (verified with
 # GCC 16.1.0; -fcf-protection is unsupported on the gcc-13 cross toolchains).  Unlike
-# the ifdef-tested class flags above, this one is value-tested: "=yes" enables it,
-# "=no" disables it, and "=zicfilp" selects the LP-only class (Zicfilp landing pads
-# only -- statically linked against a musl-CFI libc/libstdc++ so an instrumented libc
-# can run an LPE-armed process).
+# the ifdef-tested class flags above, this one is value-tested -- three class values:
+# "=zicfiss" is the glibc/libstdc++ shadow-stack class (backward edge enforced, the
+# corpus carries no landing-pad code); "=zicfilp" is the LP-only class (Zicfilp
+# landing pads only -- statically linked against a musl-CFI libc/libstdc++ so an
+# instrumented libc can run an LPE-armed process); "=both" (=yes, the historical
+# alias) is the armed both-extension class over the same musl-CFI static staging
+# (Zicfiss + Zicfilp, both edges armed).  "=no" disables the knob.
 
 # build plumbing
 
@@ -449,28 +452,33 @@ endif
 # are rejected rather than silently clobbered.  The class self-arms the Zicfiss shadow
 # stack at startup; that requires a CFI-capable kernel/firmware and exits 20 where it
 # cannot arm.
-ifeq ($(enable_riscv64_cfi),yes)
+ifeq ($(enable_riscv64_cfi),zicfiss)
   ifeq ($(enable_riscv64_cheri),yes)
-    $(error enable_riscv64_cfi=yes conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp/Zicfiss)
+    $(error enable_riscv64_cfi=zicfiss conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp/Zicfiss)
   endif
   ifeq ($(enable_cet_shadow_stack),yes)
-    $(error enable_riscv64_cfi=yes conflicts with enable_cet_shadow_stack=yes: the CET flag has no arch gate and would override -fcf-protection=full)
+    $(error enable_riscv64_cfi=zicfiss conflicts with enable_cet_shadow_stack=yes: the CET flag has no arch gate and would override -fcf-protection=full)
   endif
   ifneq ($(ARCH),riscv64)
-    $(error enable_riscv64_cfi=yes requires ARCH=riscv64, not ARCH=$(ARCH))
+    $(error enable_riscv64_cfi=zicfiss requires ARCH=riscv64, not ARCH=$(ARCH))
   endif
   CXXFLAGS := $(CXXFLAGS) -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM -fPIE -pie
   OBJECT_CXXFLAGS += -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM -fPIE
 endif
 
-# The LP-enabled class (Zicfilp-only measurement).  LPE is process-wide at arm time,
-# so an uninstrumented libc faults at its first indirect call; this class therefore
-# builds and links against a musl libc and libstdc++ built with the same
-# -fcf-protection=branch instrumentation -- the Step-1 gate's four-artifact recipe,
-# cached under build/musl-cfi/ and invalidated wholesale by any pin move (the house
-# artifact model: tracked pins + shas here, the build cache untracked there).  The
-# build is fully static and non-PIE (the measured probe profile); -fcf-protection=full
-# would bake Zicfiss sspush MOPs that need zimop on a zicfilp-only platform.  Pins:
+# The musl-based CFI classes (the zicfilp-only LP class and the armed both-extension
+# class).  LPE is process-wide at arm time, so an uninstrumented libc faults at its
+# first indirect call; these classes therefore build and link against ONE shared musl
+# libc and libstdc++ staging built -fcf-protection=branch -- the env's
+# stage_musl_cfi.sh four-artifact recipe, cached under build/musl-cfi/ and
+# invalidated wholesale by any pin move (the house artifact model: tracked pins +
+# shas here, the build cache untracked there).  The staging is branch-built
+# (lpad-only, SSE-safe under the armed shadow stack) and shared by both classes; a
+# -fcf-protection=full staging would bake Zicfiss sspush MOPs that need zimop on a
+# zicfilp-only platform and break the LP class.  The build is fully static and
+# non-PIE (the measured probe profile); only the armed class's CORPUS TUs compile
+# -fcf-protection=full (both MOP sets; its platform advertises zicfiss, hence zimop)
+# -- the staged libc stays branch-built for both classes.  Pins:
 # musl 1.2.6 from https://musl.libc.org/releases/musl-1.2.6.tar.gz
 # (sha256 d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a);
 # CVE dispositions: CVE-2026-40200 is 32-bit-only (N/A on riscv64), CVE-2026-6042 is
@@ -481,7 +489,13 @@ endif
 # it at its staged location; the layout is the gate script's output contract:
 # sysroot/, cxx/{include,include-target,lib}, and libgcc/ carrying the lib64/lp64d
 # copies of libgcc.a + libgcc_eh.a so the -B multilib-relative search hits the musl
-# archives before the stock glibc ones.
+# archives before the stock glibc ones -- AND crtbegin.o/crtend.o built under the
+# class flags, so the -B startfile search hits the MARKED CRT before the driver's own
+# uninstrumented glibc crtbegin.  With the stock crtbegin linked, its lpad-less
+# __do_global_dtors_aux is an .fini_array entry and musl's __libc_exit_fini jalrs it
+# after LPE arms: every armed process CPERRs at exit (measured 2026-12-04).  The
+# staging census must therefore assert, corpus-wide, that every .init_array and
+# .fini_array entry target carries an lpad entry instruction.
 ifeq ($(enable_riscv64_cfi),zicfilp)
   ifeq ($(enable_riscv64_cheri),yes)
     $(error enable_riscv64_cfi=zicfilp conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp)
@@ -504,6 +518,34 @@ ifeq ($(enable_riscv64_cfi),zicfilp)
   # interposition semantics.  (GCC 16 silently ignores -fcommon, measured, so that route is
   # unavailable; the extern-in-header alternative is a lib/ source change outside this plan.)
   # Static libcfi: no shared-lib closure (self-contained, fully static binaries).
+  dynlibcfi := lib/common/libcfi.a
+  DYNCFI_OPTION := lib/common/libcfi.a
+endif
+# The armed both-extension class ("=yes", the historical name, is its alias).  Same
+# musl-CFI static staging as the LP-only class above (an instrumented libc is required
+# for any LPE-armed process), but with the armed class's arch and codegen identity:
+# -fcf-protection=full bakes BOTH MOP sets (Zicfiss sspush/sspopchk and Zicfilp lpad).
+# Legal here because the class's platform advertises zicfiss as well as zicfilp, so
+# zimop is available -- unlike the zicfilp-only class, which must avoid Zicfiss MOPs.
+# The composed CSB_CFI_SELF_ARM_BOTH blob arms the shadow stack and then the landing
+# pads; the static-archive interposition translation is the same
+# -Wl,--allow-multiple-definition as the LP class.
+ifneq ($(filter yes both,$(enable_riscv64_cfi)),)
+  ifeq ($(enable_riscv64_cheri),yes)
+    $(error enable_riscv64_cfi=both(=yes) conflicts with enable_riscv64_cheri=yes: the CHERI target and -march cannot carry Zicfilp/Zicfiss)
+  endif
+  ifeq ($(enable_cet_shadow_stack),yes)
+    $(error enable_riscv64_cfi=both(=yes) conflicts with enable_cet_shadow_stack=yes: the CET flag has no arch gate and would override -fcf-protection=full)
+  endif
+  ifneq ($(ARCH),riscv64)
+    $(error enable_riscv64_cfi=both(=yes) requires ARCH=riscv64, not ARCH=$(ARCH))
+  endif
+  MUSL_CFI_ROOT ?= build/musl-cfi
+  CXXFLAGS := $(CXXFLAGS) -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM_BOTH --sysroot=$(MUSL_CFI_ROOT)/sysroot -nostdinc++ -I$(MUSL_CFI_ROOT)/cxx/include -I$(MUSL_CFI_ROOT)/cxx/include-target -static -L$(MUSL_CFI_ROOT)/cxx/lib -B$(MUSL_CFI_ROOT)/libgcc -Wl,--allow-multiple-definition
+  OBJECT_CXXFLAGS += -march=rv64gc_zicfilp_zicfiss -fcf-protection=full -DCSB_CFI_SELF_ARM_BOTH --sysroot=$(MUSL_CFI_ROOT)/sysroot -nostdinc++ -I$(MUSL_CFI_ROOT)/cxx/include -I$(MUSL_CFI_ROOT)/cxx/include-target
+  # Same static-archive interposition translation as the LP class above; the case
+  # object precedes the archive in every link rule, so first-wins resolves each symbol
+  # to the case's own definition.  Static libcfi: self-contained, fully static.
   dynlibcfi := lib/common/libcfi.a
   DYNCFI_OPTION := lib/common/libcfi.a
 endif
@@ -605,9 +647,9 @@ rubbish += run-test
 endif
 
 
-ifeq ($(enable_riscv64_cfi),zicfilp)
-# Static libcfi for the LP class: compile under the class flags, then archive --
-# no shared-lib closure, so every LP binary is fully self-contained.
+ifneq ($(filter zicfilp yes both,$(enable_riscv64_cfi)),)
+# Static libcfi for the musl-based classes: compile under the class flags, then
+# archive -- no shared-lib closure, so every such binary is fully self-contained.
 $(dynlibcfi): lib/common/cfi.cpp  lib/include/cfi.hpp
 	$(CXX) $(OBJECT_CXXFLAGS) -c $< -o lib/common/cfi_lp$(MIDFILE_SUFFIX)
 	ar rcs $@ lib/common/cfi_lp$(MIDFILE_SUFFIX)

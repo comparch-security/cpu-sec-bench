@@ -395,6 +395,147 @@ asm(
   "ecall\n\t"
   ".size cfi_self_arm_entry, .-cfi_self_arm_entry\n\t"
 );
+#elif defined(__linux__) && defined(__riscv) && defined(CSB_CFI_SELF_ARM_BOTH)
+// Zicfiss (backward) + Zicfilp (forward) self-arm, the composition of the two blobs
+// above.  This class links the same instrumented static musl libc as the LP class
+// (LPE-arming an uninstrumented libc faults at startup), builds the corpus under
+// -fcf-protection=full (both MOP sets), and must boot a platform that advertises BOTH
+// extensions: a negative PR_GET_CFI(BRANCH_LANDING_PADS) is a loud configuration
+// error here (code 20), exactly like the LP blob -- not an inert branch -- because a
+// both-class corpus on a zicfiss-only platform is a configuration error.  Order: the
+// shadow stack arms first (the SS chain, unchanged), then the landing pads (the LP
+// chain's shape), then one return into the .init_array walker.  Every remaining
+// .init_array entry the walker calls after this point must be lpad-marked (the
+// staging census contract); the return itself is the LP-exempt return form.  The SS
+// chain is safe over uninstrumented code (bare code never executes sspush/sspopchk);
+// the LPE chain is what the instrumented libc exists for.
+#ifndef PR_SET_SHADOW_STACK_STATUS
+  #define PR_SET_SHADOW_STACK_STATUS 75
+#endif
+#ifndef PR_SHADOW_STACK_ENABLE
+  #define PR_SHADOW_STACK_ENABLE (1UL<<0)
+#endif
+#ifndef PR_LOCK_SHADOW_STACK_STATUS
+  #define PR_LOCK_SHADOW_STACK_STATUS 76
+#endif
+#ifndef PR_GET_CFI
+  #define PR_GET_CFI  80
+#endif
+#ifndef PR_SET_CFI
+  #define PR_SET_CFI  81
+#endif
+#ifndef PR_CFI_BRANCH_LANDING_PADS
+  #define PR_CFI_BRANCH_LANDING_PADS 0
+#endif
+#ifndef PR_CFI_ENABLE
+  #define PR_CFI_ENABLE  (1UL<<0)
+#endif
+#ifndef PR_CFI_DISABLE
+  #define PR_CFI_DISABLE (1UL<<1)
+#endif
+#ifndef PR_CFI_LOCK
+  #define PR_CFI_LOCK    (1UL<<2)
+#endif
+// asm-generic syscall numbers: prctl, exit_group
+#define CSB_SYS_PRCTL      167
+#define CSB_SYS_EXIT_GROUP  94
+
+// Same straddle invariant as both blobs above: a file-scope asm blob with one
+// .init_array pointer entry, so the compiler emits no frame around either enable.
+// The 16-byte slot receives PR_GET_CFI's status word (reserved only for the landing-pad
+// chain, after the shadow stack is already armed).  One shared fail label exits
+// RT_CODE_LIBFAIL for any chain step -- no diagnostic string, the code carries the
+// meaning.
+asm(
+  ".pushsection .init_array,\"aw\"\n\t"
+  ".align 3\n\t"
+  ".quad cfi_self_arm_entry\n\t"
+  ".popsection\n\t"
+  ".text\n\t"
+  ".globl cfi_self_arm_entry\n\t"
+  ".type cfi_self_arm_entry, @function\n\t"
+  "cfi_self_arm_entry:\n\t"
+  "lpad 0\n\t"
+  // shadow-stack chain: enable (PR_SET_SHADOW_STACK_STATUS with PR_SHADOW_STACK_ENABLE)
+  "li a7, 167\n\t"
+  "li a0, 75\n\t"
+  "li a1, 1\n\t"
+  "li a2, 0\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // lock (arg 0; the RISC-V lock takes no status mask)
+  "li a7, 167\n\t"
+  "li a0, 76\n\t"
+  "li a1, 0\n\t"
+  "li a2, 0\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // disarm canary: a clear of the locked enable must be refused (negative return)
+  "li a7, 167\n\t"
+  "li a0, 75\n\t"
+  "li a1, 0\n\t"
+  "li a2, 0\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bgez a0, 1f\n\t"
+  // hardware readback: ssrdp is zero exactly when SSE is off
+  "ssrdp t0\n\t"
+  "beqz t0, 1f\n\t"
+  // landing-pad chain: reserve a 16-byte status slot (keeps the ABI 16-byte alignment)
+  "addi sp, sp, -16\n\t"
+  // advertisement check: PR_GET_CFI(BRANCH_LANDING_PADS, &slot); rc<0 => not advertised
+  "li a7, 167\n\t"
+  "li a0, 80\n\t"
+  "li a1, 0\n\t"
+  "mv a2, sp\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // enable + lock: PR_SET_CFI(BRANCH_LANDING_PADS, ENABLE|LOCK)
+  "li a7, 167\n\t"
+  "li a0, 81\n\t"
+  "li a1, 0\n\t"
+  "li a2, 5\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  // disarm canary: a clear of the locked enable must be refused (negative return)
+  "li a7, 167\n\t"
+  "li a0, 81\n\t"
+  "li a1, 0\n\t"
+  "li a2, 2\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bgez a0, 1f\n\t"
+  // kernel readback: the status word must show ENABLE|LOCK
+  "li a7, 167\n\t"
+  "li a0, 80\n\t"
+  "li a1, 0\n\t"
+  "mv a2, sp\n\t"
+  "li a3, 0\n\t"
+  "li a4, 0\n\t"
+  "ecall\n\t"
+  "bltz a0, 1f\n\t"
+  "ld t0, 0(sp)\n\t"
+  "li t1, 5\n\t"
+  "bne t0, t1, 1f\n\t"
+  "addi sp, sp, 16\n\t"
+  "ret\n\t"
+  // fail: exit_group(RT_CODE_LIBFAIL), never returns
+  "1:\n\t"
+  "li a7, 94\n\t"
+  "li a0, 20\n\t"
+  "ecall\n\t"
+  ".size cfi_self_arm_entry, .-cfi_self_arm_entry\n\t"
+);
 #endif
 
 void FORCE_INLINE begin_catch_exception_common() {
@@ -412,6 +553,19 @@ void FORCE_INLINE begin_catch_exception_common() {
   // would leave the whole class measuring nothing silently, so read the landing-pad
   // status back and fail loud unless it shows the locked enable.
   {
+    unsigned long out = 0;
+    long rc = syscall(CSB_SYS_PRCTL, PR_GET_CFI, PR_CFI_BRANCH_LANDING_PADS, &out, 0, 0);
+    if(rc < 0 || out != (PR_CFI_ENABLE | PR_CFI_LOCK)) exit(RT_CODE_LIBFAIL);
+  }
+  #elif defined(__linux__) && defined(__riscv) && defined(CSB_CFI_SELF_ARM_BOTH)
+  // Arm self-check for the composed class: both chains must have armed.  A dead
+  // .init_array entry would leave the whole class measuring nothing silently, so
+  // perform both readbacks the separate classes perform -- the hardware shadow-stack
+  // pointer and the kernel's landing-pad status -- and fail loud on either.
+  {
+    unsigned long ssp;
+    asm volatile("ssrdp %0" : "=r"(ssp));
+    if(ssp == 0) exit(RT_CODE_LIBFAIL);
     unsigned long out = 0;
     long rc = syscall(CSB_SYS_PRCTL, PR_GET_CFI, PR_CFI_BRANCH_LANDING_PADS, &out, 0, 0);
     if(rc < 0 || out != (PR_CFI_ENABLE | PR_CFI_LOCK)) exit(RT_CODE_LIBFAIL);

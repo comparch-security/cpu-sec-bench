@@ -13,7 +13,7 @@
 // site and it is loaded before the call.  All of this stays in the caller: any
 // added local or comparison in the helper would change the very frame slot this
 // program exists to measure.
-#if defined(CSB_CFI_SELF_ARM)
+#if defined(CSB_CFI_SELF_ARM) || defined(CSB_CFI_SELF_ARM_BOTH)
   #define CALIB_STR2(x) #x
   #define CALIB_STR(x) CALIB_STR2(x)
   #define CALIB_SITE_DECL(FT) extern "C" char ra_site_##FT[];
