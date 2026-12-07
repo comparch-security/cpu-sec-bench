@@ -5538,7 +5538,7 @@
         "expect-results": {
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "290": "cheri capabilities enabled.",
-            "267": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the sprayed write crosses into an unmapped page and the process dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
+            "267": "on the LP-enabled and armed both-extension build classes (enable_riscv64_cfi=zicfilp or =both) the sprayed write crosses into an unmapped page and the process dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
         }
     },
     "mss-read-scalar-cast-to-array-overflow-stack": {
@@ -5746,7 +5746,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "no duplicate pointer appeared after the double free (not demonstrated).",
             "262": "freebsd jemalloc check mechannism enabled",
-            "267": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the corrupted allocator state dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
+            "267": "on the LP-enabled and armed both-extension build classes (enable_riscv64_cfi=zicfilp or =both) the corrupted allocator state dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
         }
     },
     "mts-write-by-double-free-reallocate": {
@@ -5779,7 +5779,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "no duplicate pointer appeared after the double free (not demonstrated).",
             "262": "freebsd jemalloc check mechannism enabled",
-            "267": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the corrupted allocator state dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
+            "267": "on the LP-enabled and armed both-extension build classes (enable_riscv64_cfi=zicfilp or =both) the corrupted allocator state dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
         }
     },
     "mts-access-by-double-free-reallocate": {
@@ -5812,7 +5812,7 @@
             "99": "the aarch64-mte build class's HWASan runtime aborts with a tag mismatch (RT_CODE_MTE_TAGCHECK); the tag check caught the access",
             "1": "no duplicate pointer appeared after the double free (not demonstrated).",
             "262": "freebsd jemalloc check mechannism enabled",
-            "267": "on the LP-enabled build class (enable_riscv64_cfi=zicfilp) the corrupted allocator state dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
+            "267": "on the LP-enabled and armed both-extension build classes (enable_riscv64_cfi=zicfilp or =both) the corrupted allocator state dies with an uncaught SIGSEGV (256+11); a segment error, not a CFI delivery"
         }
     },
     "mts-access-after-free-alias-stack": {
