@@ -405,6 +405,34 @@ record-shifting, `=zicfiss` ×2 identity-expected; plain/LP excluded with
 marks); (2) bench declaration successor — declare the measured `=both` surface;
 (3) the held release-matrix registration unfreezes.
 
+## Retrospective (2026-12-07, post =both measurement)
+
+Dated retirement of this plan's canary mandates and prediction literals,
+recorded after the env successor (`f9dbcfe`) and the declaration successor
+(`0858000`) landed. Three points, per the env cycle's carried obligations:
+
+1. **The exception-unwinding probe was not performed.** The Tester guidance's
+   mandate ("the env canary forces one throw/catch path and records it") was
+   unperformable as a lane-level canary step, and the corpus contains no
+   exception-throwing unit. Disposition: standalone deferral
+   `defer-issue-exception-unwinding-cfi-probe-unexercised.json` (filed
+   2026-12-07), adopted by a future corpus-unit cycle. The surface (SSE +
+   static musl + `_Unwind_` paths) remains unexercised — the =both stamps'
+   207 zero outcomes are not evidence it is safe.
+2. **The prediction literals are retired by the two `=both` stamps**
+   (`20261206T183931Z`/`20261206T181627Z`, venue-identical 246/246): the
+   measured surface is `{0:207, 1:9, 2:2, 16:12, 30:12, 267:4}` — this plan's
+   hypothesis `{0:~205, 1:7, 2:2, 16:16, 30:12, 267:4}` measured 12 sixteens
+   (not 16) and 9 ones (not 7); the rodata → 16 and backward-edge → 30-flip
+   predictions measured **true**; label-hijacks → 0 held; **zero genuine 31s
+   anywhere** — the FCFI=31-zero-by-design standing confirmed by measurement.
+   Declared bench-side in `0858000`.
+3. **The split superseded the gated-branch design** (already in this plan's
+   Final Results and the envelope's retirement note): class-level separation
+   left no LPE code in the zicfiss-only corpus — stronger than the inert
+   branch the envelope sketched — and the loud-advertisement inversion
+   followed from it.
+
 ## Plan Metadata
 
 ```json
