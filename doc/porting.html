@@ -35,7 +35,9 @@
                     right per-ISA header. Also <code>conf.hpp</code> (buffer and region
                     configuration), <code>mss.hpp</code>, <code>cfi.hpp</code>,
                     <code>signal.hpp</code>, <code>global_var.hpp</code>,
-                    <code>builtin.hpp</code>, <code>temp_file.hpp</code>, and
+                    <code>builtin.hpp</code>, <code>temp_file.hpp</code>,
+                    <code>exec_page.hpp</code> (the run-time executable-page helper:
+                    mmap write, cache sync, mprotect read-execute), and
                     <code>result.hpp</code> — the <code>RT_CODE_*</code> family, the
                     result-code vocabulary every port shares. A port's platform
                     <code>signal.hpp</code> includes it and defines no constant of its

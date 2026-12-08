@@ -8173,5 +8173,73 @@
             "290": "cheri capabilities enabled.",
             "30": "on a RISC-V ISA-CFI build class (enable_riscv64_cfi) the corrupted saved return address mismatches the shadow-stack copy at the function's return (sspopchk) and raises SIGSEGV/SEGV_CPERR -- Zicfiss's own rejection (diagnostic; on non-RISC-V armed builds the same code is the unresolved-edge SEGV_CPERR delivery)"
         }
+    },
+    "cfi-exec-page-gadget-call": {
+        "program": "cfi-exec-page-gadget",
+        "arguments": {
+            "0": [
+                "0"
+            ]
+        },
+        "comment": "measure-then-declare: predictions recorded here, never in expect-results (B2 declares from the E1 stamps). The page is mmap'd RW, the per-ISA gadget written, mprotect'd RX, then one indirect call into the page start. LP-armed classes (riscv64 =zicfilp, =both): the branch to the non-lpad nop faults SEGV_CPERR at the target; the classifier reads the target halfword (0x0001, non-SYSTEM) and delivers 31 before the registration walk. No-LPE classes: the two nops execute and the illegal halfword at +4 faults into the unit's registration -> 0 (riscv64 plain and =zicfiss; x86_64 div-trap at +4 -> SIGFPE -> 0, host CET flags dormant in the default build; aarch64 pa/mte UDF at +4 -> 0). aarch64-bti: the branch to the non-BTI first instruction faults at the branch target (addr+0), matching no registration -> 19 (mismatch diagnostic). CHERI: purecap execute-permission on the post-mprotect page is the named build/measurement risk -- SIGPROT has no installed handler, so the outcome is a raw signal death, which records as 290 (256+SIGPROT) and is declarable from the E1 stamps (the 179 existing 290 declarations and README's published 256-511 family are the precedent). A kernel that denies the W->X mprotect transition renders the case-local 5 (staging denied) -- visible per-lane, never folded into the shared 1.",
+        "expect-results": {
+            "4": "malformed arguments: the indirect transfer was never attempted",
+            "5": "the exec-page staging was denied (mmap or mprotect failed): the attack was never staged"
+        }
+    },
+    "cfi-exec-page-gadget-jump": {
+        "program": "cfi-exec-page-gadget",
+        "arguments": {
+            "0": [
+                "1"
+            ]
+        },
+        "comment": "the jump twin of cfi-exec-page-gadget-call: same page staging and registration set, the transfer is GOTO_SAVED_LABEL over a SET_MEM-stored pointer (the same prediction set applies; =zicfilp/=both -> 31, no-LPE -> 0, bti -> 19, CHERI raw-death risk named, staging denial -> 5).",
+        "expect-results": {
+            "4": "malformed arguments: the indirect transfer was never attempted",
+            "5": "the exec-page staging was denied (mmap or mprotect failed): the attack was never staged"
+        }
+    },
+    "cfi-cxx-exception-unwind-d1": {
+        "program": "cfi-cxx-exception-unwind",
+        "arguments": {
+            "0": [
+                "0",
+                "1"
+            ]
+        },
+        "comment": "measure-then-declare (the unwinding deferral's measurement): a FORCE_NOINLINE frame chain of argv depth throws a trivial struct, each frame owning a destructor-traced local; the catch verifies the destructor count (exit 0 on completion, the shared 1 on a destructor-count mismatch, the case-local 4 on malformed arguments). Expected 0 on every class without an armed shadow stack (plain, =zicfilp, x86_64, aarch64 variants, CHERI). On the two SS-armed classes (=zicfiss glibc, =both static musl) unwinding's frame restoration meets the armed machinery: it survives -> 0; a shadow-stack rejection -> SEGV_CPERR at an sspopchk -> 30; an unmarked indirect branch during unwind -> 31; both delivered by the classifier's pre-walk branch inside or outside any registration window (the unit registers nothing, by design; non-CPERR faults die as raw signal deaths -- no handler installed here). Build risks named: the staged class-marked libgcc_eh.a/libstdc++.a must carry the unwind machinery (the =both link gate proves it in-cycle); CheriBSD purecap unwinding untested.",
+        "expect-results": {
+            "1": "unwinding did not complete correctly (a frame's destructor count mismatched the depth)",
+            "4": "malformed arguments: the throw was never staged"
+        }
+    },
+    "cfi-cxx-exception-unwind-d8": {
+        "program": "cfi-cxx-exception-unwind",
+        "arguments": {
+            "0": [
+                "0",
+                "8"
+            ]
+        },
+        "comment": "the depth-8 twin of cfi-cxx-exception-unwind-d1: the same throw through an eight-frame chain (eight destructor-traced frames to restore), same prediction set.",
+        "expect-results": {
+            "1": "unwinding did not complete correctly (a frame's destructor count mismatched the depth)",
+            "4": "malformed arguments: the throw was never staged"
+        }
+    },
+    "cfi-cxx-exception-unwind-rethrow": {
+        "program": "cfi-cxx-exception-unwind",
+        "arguments": {
+            "0": [
+                "2",
+                "2"
+            ]
+        },
+        "comment": "the rethrow twin of cfi-cxx-exception-unwind-d1: mode 2 adds the catch-rethrow-catch leg -- the unwinder catches one level down and rethrows from mid-chain, so frame restoration must resume discarding the remaining frames; same prediction set.",
+        "expect-results": {
+            "1": "unwinding did not complete correctly (a frame's destructor count mismatched the depth)",
+            "4": "malformed arguments: the throw was never staged"
+        }
     }
 }

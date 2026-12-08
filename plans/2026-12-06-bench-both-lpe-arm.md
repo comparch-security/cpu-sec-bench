@@ -411,14 +411,14 @@ Dated retirement of this plan's canary mandates and prediction literals,
 recorded after the env successor (`f9dbcfe`) and the declaration successor
 (`0858000`) landed. Three points, per the env cycle's carried obligations:
 
-1. **The exception-unwinding probe was not performed.** The Tester guidance's
+1. ~~**The exception-unwinding probe was not performed.** The Tester guidance's
    mandate ("the env canary forces one throw/catch path and records it") was
    unperformable as a lane-level canary step, and the corpus contains no
    exception-throwing unit. Disposition: standalone deferral
    `defer-issue-exception-unwinding-cfi-probe-unexercised.json` (filed
    2026-12-07), adopted by a future corpus-unit cycle. The surface (SSE +
    static musl + `_Unwind_` paths) remains unexercised — the =both stamps'
-   207 zero outcomes are not evidence it is safe.
+   207 zero outcomes are not evidence it is safe.~~ Resolved 2026-12-09 by plan 2026-12-08-bench-cfi-corpus-units: the corpus-unit cycle landed cfi/cxx-exception-unwind.cpp plus the three unwind records, and the =both G2 link proved in-cycle that the staged class-marked libgcc_eh/libstdc++ carries the unwind machinery -- the measurement is enabled; the deferral file retires when E1's measurement lands and B2 declares.
 2. **The prediction literals are retired by the two `=both` stamps**
    (`20261206T183931Z`/`20261206T181627Z`, venue-identical 246/246): the
    measured surface is `{0:207, 1:9, 2:2, 16:12, 30:12, 267:4}` — this plan's

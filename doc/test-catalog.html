@@ -495,9 +495,11 @@
         </table>
 
         <h2>Control-flow integrity (<code>cfi/</code>)</h2>
-        <p>44 programs, 59 records. Return-address hijacking (backward-edge), indirect call and
+        <p>46 programs, 64 records. Return-address hijacking (backward-edge), indirect call and
             jump hijacking (forward-edge), vtable forgery and substitution, argument-type
-            confusion, and code injection into stack, heap, data and read-only data.</p>
+            confusion, code injection into stack, heap, data and read-only data, an
+            indirect transfer into an executable page created at run time, and C++
+            exception unwinding under an armed shadow stack.</p>
         <table>
             <tr><th>Program</th><th>Source</th><th>Records</th></tr>
             <tr>
@@ -652,6 +654,19 @@
                     <span class="rec">cfi-return-to-instruction-in-heap</span><br>
                     <span class="rec">cfi-return-to-instruction-in-rodata</span><br>
                     <span class="rec">cfi-return-to-instruction-in-stack</span></td>
+            </tr>
+            <tr>
+                <td class="prog">cfi-cxx-exception-unwind</td>
+                <td><code>cfi/cxx-exception-unwind.cpp</code></td>
+                <td><span class="rec">cfi-cxx-exception-unwind-d1</span><br>
+                    <span class="rec">cfi-cxx-exception-unwind-d8</span><br>
+                    <span class="rec">cfi-cxx-exception-unwind-rethrow</span></td>
+            </tr>
+            <tr>
+                <td class="prog">cfi-exec-page-gadget</td>
+                <td><code>cfi/exec-page-gadget.cpp</code></td>
+                <td><span class="rec">cfi-exec-page-gadget-call</span><br>
+                    <span class="rec">cfi-exec-page-gadget-jump</span></td>
             </tr>
             <tr>
                 <td class="prog">cfi-jump-func-ra-from-heap-memcpy-explicit-arith</td>
